@@ -23,6 +23,7 @@ const input = z.strictObject({
     purchaseOrder: text(60).optional(),
   }),
   shippingAddress: z.strictObject({ street: text(200), city: text(120), country: text(80) }),
+  expectedTotalCents: wholeNumber(0).optional(),
   shippingSpeed: z.enum(["STANDARD", "EXPRESS"]).default("STANDARD"),
   payment: z.discriminatedUnion("method", [
     z.strictObject({

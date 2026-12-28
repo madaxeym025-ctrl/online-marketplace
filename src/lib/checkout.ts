@@ -21,6 +21,8 @@ interface CheckoutInput {
   contact: object;
   shippingAddress: object;
   payment: object;
+  /** The total the buyer saw. The order is refused if prices have changed since. */
+  expectedTotalCents?: number;
 }
 
 /** Prices come from the database, never from the request. `customerId` null = guest. */
@@ -52,6 +54,12 @@ export async function placeOrder(input: CheckoutInput, customerId: Types.ObjectI
     };
   });
 
+  const shippingCents = shippingFor(lines, input.shippingSpeed);
+  const totalCents = lines.reduce((sum, l) => sum + l.totalCents, shippingCents);
+  if (input.expectedTotalCents !== undefined && input.expectedTotalCents !== totalCents) {
+    throw new HttpError(409, "A price changed since you opened this page. Check the new total and try again.");
+  }
+
   // Take stock one product at a time, each only if enough is left. Undo all of it on failure.
   const taken: StockLine[] = [];
   try {
@@ -71,7 +79,7 @@ export async function placeOrder(input: CheckoutInput, customerId: Types.ObjectI
       shippingAddress: input.shippingAddress,
       payment: input.payment,
       items: lines,
-      shippingCents: shippingFor(lines, input.shippingSpeed),
+      shippingCents,
     });
     return order._id;
   } catch (error) {

@@ -1,0 +1,1002 @@
+{
+ "branches": [
+  {
+   "name": "Northline Goods",
+   "email": "amara@northline.example"
+  },
+  {
+   "name": "Kiln & Loom",
+   "email": "priya@kilnloom.example"
+  },
+  {
+   "name": "Harbor Supply",
+   "email": "jonas@harbor.example"
+  }
+ ],
+ "products": [
+  {
+   "branch": 0,
+   "title": "Wireless over-ear headphones, 40-hour battery",
+   "description": "Closed-back Bluetooth headphones with a folding headband and replaceable ear pads. They charge over USB-C and also work by cable.",
+   "category": "Electronics",
+   "retailPriceCents": 8900,
+   "compareAtCents": 12900,
+   "tiers": [
+    {
+     "minQty": 20,
+     "unitPriceCents": 6100
+    },
+    {
+     "minQty": 100,
+     "unitPriceCents": 5400
+    },
+    {
+     "minQty": 500,
+     "unitPriceCents": 4850
+    }
+   ],
+   "stock": 640,
+   "image": "headphones",
+   "badge": "FLASH_SALE",
+   "ratingAverage": 4.6,
+   "reviewCount": 2184,
+   "specs": [
+    {
+     "label": "Weight",
+     "value": "254 g"
+    },
+    {
+     "label": "Battery",
+     "value": "40 hours"
+    },
+    {
+     "label": "Case pack",
+     "value": "20 units"
+    }
+   ]
+  },
+  {
+   "branch": 1,
+   "title": "Stoneware mug, 350 ml, set of 4",
+   "description": "Glazed stoneware that goes in the dishwasher and microwave. Each set ships in a divided box that is ready for the shelf.",
+   "category": "Kitchen",
+   "retailPriceCents": 2800,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 48,
+     "unitPriceCents": 1450
+    },
+    {
+     "minQty": 192,
+     "unitPriceCents": 1290
+    },
+    {
+     "minQty": 576,
+     "unitPriceCents": 1120
+    }
+   ],
+   "stock": 2300,
+   "image": "mug",
+   "badge": "TOP_SELLER",
+   "ratingAverage": 4.8,
+   "reviewCount": 5402,
+   "specs": [
+    {
+     "label": "Capacity",
+     "value": "350 ml"
+    },
+    {
+     "label": "Material",
+     "value": "Stoneware"
+    },
+    {
+     "label": "Case pack",
+     "value": "12 sets"
+    }
+   ]
+  },
+  {
+   "branch": 2,
+   "title": "Double-wall shipping cartons, 40 × 30 × 30 cm, pack of 10",
+   "description": "Double-wall corrugated cartons rated for 25 kg. They arrive flat and fold without tools.",
+   "category": "Packaging",
+   "retailPriceCents": 2400,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 30,
+     "unitPriceCents": 1580
+    },
+    {
+     "minQty": 150,
+     "unitPriceCents": 1340
+    },
+    {
+     "minQty": 600,
+     "unitPriceCents": 1190
+    }
+   ],
+   "stock": 4100,
+   "image": "cartons",
+   "badge": null,
+   "ratingAverage": 4.7,
+   "reviewCount": 1290,
+   "specs": [
+    {
+     "label": "Load",
+     "value": "25 kg"
+    },
+    {
+     "label": "Wall",
+     "value": "Double, 7 mm"
+    },
+    {
+     "label": "Case pack",
+     "value": "10 packs"
+    }
+   ]
+  },
+  {
+   "branch": 1,
+   "title": "Heavy cotton T-shirt, unisex",
+   "description": "A 200 gsm ring-spun cotton T-shirt with a ribbed collar. Blank and ready for screen print.",
+   "category": "Apparel",
+   "retailPriceCents": 1900,
+   "compareAtCents": 2600,
+   "tiers": [
+    {
+     "minQty": 50,
+     "unitPriceCents": 890
+    },
+    {
+     "minQty": 250,
+     "unitPriceCents": 740
+    },
+    {
+     "minQty": 1000,
+     "unitPriceCents": 620
+    }
+   ],
+   "stock": 5200,
+   "image": "tee",
+   "badge": "FLASH_SALE",
+   "ratingAverage": 4.4,
+   "reviewCount": 3120,
+   "specs": [
+    {
+     "label": "Fabric",
+     "value": "200 gsm cotton"
+    },
+    {
+     "label": "Sizes",
+     "value": "XS to 3XL"
+    },
+    {
+     "label": "Case pack",
+     "value": "50 pieces"
+    }
+   ]
+  },
+  {
+   "branch": 1,
+   "title": "Insulated steel bottle, 750 ml",
+   "description": "Double-wall steel keeps drinks cold for a day. The flat side leaves room for a printed or engraved logo.",
+   "category": "Kitchen",
+   "retailPriceCents": 2400,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 40,
+     "unitPriceCents": 1320
+    },
+    {
+     "minQty": 200,
+     "unitPriceCents": 1160
+    },
+    {
+     "minQty": 800,
+     "unitPriceCents": 1010
+    }
+   ],
+   "stock": 1850,
+   "image": "bottle",
+   "badge": null,
+   "ratingAverage": 4.4,
+   "reviewCount": 961,
+   "specs": [
+    {
+     "label": "Capacity",
+     "value": "750 ml"
+    },
+    {
+     "label": "Material",
+     "value": "18/8 steel"
+    },
+    {
+     "label": "Case pack",
+     "value": "20 units"
+    }
+   ]
+  },
+  {
+   "branch": 0,
+   "title": "Slim power bank, 10,000 mAh",
+   "description": "A pocket-size battery with one USB-C and one USB-A port. It charges two phones at once.",
+   "category": "Electronics",
+   "retailPriceCents": 3400,
+   "compareAtCents": 4500,
+   "tiers": [
+    {
+     "minQty": 25,
+     "unitPriceCents": 2150
+    },
+    {
+     "minQty": 100,
+     "unitPriceCents": 1890
+    },
+    {
+     "minQty": 500,
+     "unitPriceCents": 1640
+    }
+   ],
+   "stock": 910,
+   "image": "powerbank",
+   "badge": "FLASH_SALE",
+   "ratingAverage": 4.3,
+   "reviewCount": 742,
+   "specs": [
+    {
+     "label": "Capacity",
+     "value": "10,000 mAh"
+    },
+    {
+     "label": "Ports",
+     "value": "USB-C, USB-A"
+    },
+    {
+     "label": "Case pack",
+     "value": "25 units"
+    }
+   ]
+  },
+  {
+   "branch": 2,
+   "title": "Mesh-back task chair with adjustable arms",
+   "description": "A task chair with height, tilt and arm adjustment. It arrives flat-packed and takes about 15 minutes to build.",
+   "category": "Home & Office",
+   "retailPriceCents": 17900,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 10,
+     "unitPriceCents": 12800
+    },
+    {
+     "minQty": 40,
+     "unitPriceCents": 11400
+    },
+    {
+     "minQty": 120,
+     "unitPriceCents": 10200
+    }
+   ],
+   "stock": 260,
+   "image": "chair",
+   "badge": null,
+   "ratingAverage": 4.5,
+   "reviewCount": 418,
+   "specs": [
+    {
+     "label": "Load",
+     "value": "120 kg"
+    },
+    {
+     "label": "Seat height",
+     "value": "44 to 54 cm"
+    },
+    {
+     "label": "Case pack",
+     "value": "1 unit"
+    }
+   ]
+  },
+  {
+   "branch": 0,
+   "title": "Water-resistant commuter backpack, 22 L",
+   "description": "A structured 22-litre pack with a padded laptop pocket and a luggage strap.",
+   "category": "Bags",
+   "retailPriceCents": 6499,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 20,
+     "unitPriceCents": 4100
+    },
+    {
+     "minQty": 100,
+     "unitPriceCents": 3650
+    },
+    {
+     "minQty": 300,
+     "unitPriceCents": 3200
+    }
+   ],
+   "stock": 12,
+   "image": "backpack",
+   "badge": null,
+   "ratingAverage": 3.9,
+   "reviewCount": 88,
+   "specs": [
+    {
+     "label": "Volume",
+     "value": "22 L"
+    },
+    {
+     "label": "Laptop",
+     "value": "Up to 15 in"
+    },
+    {
+     "label": "Case pack",
+     "value": "10 units"
+    }
+   ]
+  },
+  {
+   "branch": 2,
+   "title": "Adjustable desk lamp",
+   "description": "A jointed desk lamp with a weighted base and a warm LED bulb.",
+   "category": "Home & Office",
+   "retailPriceCents": 4250,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 24,
+     "unitPriceCents": 2790
+    },
+    {
+     "minQty": 96,
+     "unitPriceCents": 2450
+    },
+    {
+     "minQty": 300,
+     "unitPriceCents": 2180
+    }
+   ],
+   "stock": 18,
+   "image": "lamp",
+   "badge": null,
+   "ratingAverage": 4.3,
+   "reviewCount": 317,
+   "specs": [
+    {
+     "label": "Height",
+     "value": "52 cm"
+    },
+    {
+     "label": "Bulb",
+     "value": "E27 LED, included"
+    },
+    {
+     "label": "Case pack",
+     "value": "6 units"
+    }
+   ]
+  },
+  {
+   "branch": 0,
+   "title": "Printed cotton tote bag",
+   "description": "A 340 gsm cotton tote with long handles. Order blank, or ask for a quote with your own print.",
+   "category": "Bags",
+   "retailPriceCents": 1400,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 100,
+     "unitPriceCents": 480
+    },
+    {
+     "minQty": 500,
+     "unitPriceCents": 390
+    },
+    {
+     "minQty": 2000,
+     "unitPriceCents": 310
+    }
+   ],
+   "stock": 8800,
+   "image": "tote",
+   "badge": "TOP_SELLER",
+   "ratingAverage": 4.6,
+   "reviewCount": 1510,
+   "specs": [
+    {
+     "label": "Fabric",
+     "value": "340 gsm cotton"
+    },
+    {
+     "label": "Size",
+     "value": "38 × 42 cm"
+    },
+    {
+     "label": "Case pack",
+     "value": "100 pieces"
+    }
+   ]
+  },
+  {
+   "branch": 0,
+   "title": "Portable Bluetooth speaker, splashproof",
+   "description": "A palm-size speaker with 12 hours of playback. Two can pair for stereo.",
+   "category": "Electronics",
+   "retailPriceCents": 5900,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 20,
+     "unitPriceCents": 3850
+    },
+    {
+     "minQty": 100,
+     "unitPriceCents": 3400
+    },
+    {
+     "minQty": 400,
+     "unitPriceCents": 3050
+    }
+   ],
+   "stock": 480,
+   "image": "speaker",
+   "badge": null,
+   "ratingAverage": 4.5,
+   "reviewCount": 1033,
+   "specs": [
+    {
+     "label": "Battery",
+     "value": "12 hours"
+    },
+    {
+     "label": "Rating",
+     "value": "IPX5"
+    },
+    {
+     "label": "Case pack",
+     "value": "20 units"
+    }
+   ]
+  },
+  {
+   "branch": 2,
+   "title": "Clear packing tape, 48 mm × 66 m, 6 rolls",
+   "description": "Low-noise acrylic tape that holds in cold storage. Fits standard hand dispensers.",
+   "category": "Packaging",
+   "retailPriceCents": 1500,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 36,
+     "unitPriceCents": 840
+    },
+    {
+     "minQty": 180,
+     "unitPriceCents": 710
+    },
+    {
+     "minQty": 720,
+     "unitPriceCents": 630
+    }
+   ],
+   "stock": 3900,
+   "image": "tape",
+   "badge": null,
+   "ratingAverage": 4.5,
+   "reviewCount": 690,
+   "specs": [
+    {
+     "label": "Roll",
+     "value": "48 mm × 66 m"
+    },
+    {
+     "label": "Adhesive",
+     "value": "Acrylic"
+    },
+    {
+     "label": "Case pack",
+     "value": "6 sets"
+    }
+   ]
+  },
+  {
+   "branch": 1,
+   "title": "Brushed fleece hoodie, unisex",
+   "description": "A midweight pullover hoodie with a brushed inside and a front pocket.",
+   "category": "Apparel",
+   "retailPriceCents": 4600,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 30,
+     "unitPriceCents": 2400
+    },
+    {
+     "minQty": 150,
+     "unitPriceCents": 2050
+    },
+    {
+     "minQty": 600,
+     "unitPriceCents": 1780
+    }
+   ],
+   "stock": 1400,
+   "image": "hoodie",
+   "badge": null,
+   "ratingAverage": 4.7,
+   "reviewCount": 870,
+   "specs": [
+    {
+     "label": "Fabric",
+     "value": "320 gsm fleece"
+    },
+    {
+     "label": "Sizes",
+     "value": "XS to 3XL"
+    },
+    {
+     "label": "Case pack",
+     "value": "30 pieces"
+    }
+   ]
+  },
+  {
+   "branch": 1,
+   "title": "Glass storage jars with acacia lids, set of 2",
+   "description": "Airtight borosilicate jars with wooden lids. They stack, and the glass is oven safe.",
+   "category": "Kitchen",
+   "retailPriceCents": 3200,
+   "compareAtCents": 4000,
+   "tiers": [
+    {
+     "minQty": 24,
+     "unitPriceCents": 1860
+    },
+    {
+     "minQty": 120,
+     "unitPriceCents": 1620
+    },
+    {
+     "minQty": 480,
+     "unitPriceCents": 1440
+    }
+   ],
+   "stock": 760,
+   "image": "jars",
+   "badge": "FLASH_SALE",
+   "ratingAverage": 4.6,
+   "reviewCount": 540,
+   "specs": [
+    {
+     "label": "Volume",
+     "value": "700 ml and 1.2 L"
+    },
+    {
+     "label": "Material",
+     "value": "Borosilicate glass"
+    },
+    {
+     "label": "Case pack",
+     "value": "12 sets"
+    }
+   ]
+  },
+  {
+   "branch": 2,
+   "title": "Digital parcel scale, 30 kg capacity",
+   "description": "A flat parcel scale with a pull-out display, so large boxes do not hide the reading.",
+   "category": "Packaging",
+   "retailPriceCents": 4900,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 12,
+     "unitPriceCents": 3500
+    },
+    {
+     "minQty": 60,
+     "unitPriceCents": 3100
+    },
+    {
+     "minQty": 200,
+     "unitPriceCents": 2750
+    }
+   ],
+   "stock": 330,
+   "image": "scale",
+   "badge": null,
+   "ratingAverage": 4.2,
+   "reviewCount": 204,
+   "specs": [
+    {
+     "label": "Capacity",
+     "value": "30 kg"
+    },
+    {
+     "label": "Accuracy",
+     "value": "5 g"
+    },
+    {
+     "label": "Case pack",
+     "value": "4 units"
+    }
+   ]
+  },
+  {
+   "branch": 0,
+   "title": "65 W USB-C wall charger",
+   "description": "One charger for a laptop and a phone, small enough to leave the next socket free.",
+   "category": "Electronics",
+   "retailPriceCents": 3900,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 50,
+     "unitPriceCents": 2280
+    },
+    {
+     "minQty": 250,
+     "unitPriceCents": 1990
+    },
+    {
+     "minQty": 1000,
+     "unitPriceCents": 1750
+    }
+   ],
+   "stock": 0,
+   "image": "charger",
+   "badge": null,
+   "ratingAverage": 4.4,
+   "reviewCount": 611,
+   "specs": [
+    {
+     "label": "Output",
+     "value": "65 W"
+    },
+    {
+     "label": "Plug",
+     "value": "EU, UK or US"
+    },
+    {
+     "label": "Case pack",
+     "value": "50 units"
+    }
+   ]
+  },
+  {
+   "branch": 2,
+   "title": "Lined notebooks, A5, set of 3",
+   "description": "Three stitched notebooks with 96 pages each. The 100 gsm paper takes fountain pen.",
+   "category": "Home & Office",
+   "retailPriceCents": 1600,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 60,
+     "unitPriceCents": 790
+    },
+    {
+     "minQty": 300,
+     "unitPriceCents": 660
+    },
+    {
+     "minQty": 1200,
+     "unitPriceCents": 570
+    }
+   ],
+   "stock": 2700,
+   "image": "notebook",
+   "badge": null,
+   "ratingAverage": 4.7,
+   "reviewCount": 1388,
+   "specs": [
+    {
+     "label": "Size",
+     "value": "A5"
+    },
+    {
+     "label": "Paper",
+     "value": "100 gsm"
+    },
+    {
+     "label": "Case pack",
+     "value": "20 sets"
+    }
+   ]
+  },
+  {
+   "branch": 0,
+   "title": "Weekend duffel, 40 L",
+   "description": "A canvas duffel that fits most cabin limits, with a separate shoe pocket.",
+   "category": "Bags",
+   "retailPriceCents": 7800,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 15,
+     "unitPriceCents": 5200
+    },
+    {
+     "minQty": 60,
+     "unitPriceCents": 4650
+    },
+    {
+     "minQty": 240,
+     "unitPriceCents": 4100
+    }
+   ],
+   "stock": 190,
+   "image": "duffel",
+   "badge": null,
+   "ratingAverage": 4.5,
+   "reviewCount": 266,
+   "specs": [
+    {
+     "label": "Volume",
+     "value": "40 L"
+    },
+    {
+     "label": "Material",
+     "value": "Waxed canvas"
+    },
+    {
+     "label": "Case pack",
+     "value": "5 units"
+    }
+   ]
+  },
+  {
+   "branch": 1,
+   "title": "Carbon steel frying pan, 28 cm",
+   "description": "A pre-seasoned pan that works on gas, electric and induction.",
+   "category": "Kitchen",
+   "retailPriceCents": 5400,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 16,
+     "unitPriceCents": 3600
+    },
+    {
+     "minQty": 80,
+     "unitPriceCents": 3200
+    },
+    {
+     "minQty": 320,
+     "unitPriceCents": 2850
+    }
+   ],
+   "stock": 410,
+   "image": "pan",
+   "badge": null,
+   "ratingAverage": 4.6,
+   "reviewCount": 723,
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "28 cm"
+    },
+    {
+     "label": "Thickness",
+     "value": "2.5 mm"
+    },
+    {
+     "label": "Case pack",
+     "value": "4 units"
+    }
+   ]
+  },
+  {
+   "branch": 1,
+   "title": "Six-panel cotton cap",
+   "description": "A low-profile cap with a metal buckle. The front panel is stiffened for embroidery.",
+   "category": "Apparel",
+   "retailPriceCents": 1700,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 72,
+     "unitPriceCents": 760
+    },
+    {
+     "minQty": 288,
+     "unitPriceCents": 640
+    },
+    {
+     "minQty": 1008,
+     "unitPriceCents": 550
+    }
+   ],
+   "stock": 3100,
+   "image": "cap",
+   "badge": null,
+   "ratingAverage": 4.1,
+   "reviewCount": 455,
+   "specs": [
+    {
+     "label": "Fabric",
+     "value": "Cotton twill"
+    },
+    {
+     "label": "Size",
+     "value": "Adjustable"
+    },
+    {
+     "label": "Case pack",
+     "value": "72 pieces"
+    }
+   ]
+  },
+  {
+   "branch": 2,
+   "title": "Recycled mailer bags, 30 × 40 cm, pack of 50",
+   "description": "Opaque mailers with a second adhesive strip, so buyers can reuse them for returns.",
+   "category": "Packaging",
+   "retailPriceCents": 1300,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 40,
+     "unitPriceCents": 780
+    },
+    {
+     "minQty": 200,
+     "unitPriceCents": 650
+    },
+    {
+     "minQty": 1000,
+     "unitPriceCents": 540
+    }
+   ],
+   "stock": 6400,
+   "image": "mailers",
+   "badge": null,
+   "ratingAverage": 4.6,
+   "reviewCount": 980,
+   "specs": [
+    {
+     "label": "Size",
+     "value": "30 × 40 cm"
+    },
+    {
+     "label": "Material",
+     "value": "80% recycled LDPE"
+    },
+    {
+     "label": "Case pack",
+     "value": "10 packs"
+    }
+   ]
+  },
+  {
+   "branch": 2,
+   "title": "Silent wall clock, 30 cm",
+   "description": "A sweeping movement with no tick, behind a glass front.",
+   "category": "Home & Office",
+   "retailPriceCents": 3600,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 20,
+     "unitPriceCents": 2200
+    },
+    {
+     "minQty": 100,
+     "unitPriceCents": 1920
+    },
+    {
+     "minQty": 400,
+     "unitPriceCents": 1690
+    }
+   ],
+   "stock": 540,
+   "image": "clock",
+   "badge": null,
+   "ratingAverage": 4.3,
+   "reviewCount": 376,
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "30 cm"
+    },
+    {
+     "label": "Battery",
+     "value": "1 AA"
+    },
+    {
+     "label": "Case pack",
+     "value": "10 units"
+    }
+   ]
+  },
+  {
+   "branch": 0,
+   "title": "Wool-felt laptop sleeve, 14 in",
+   "description": "A felt sleeve with a magnetic flap that protects without adding bulk.",
+   "category": "Bags",
+   "retailPriceCents": 3800,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 25,
+     "unitPriceCents": 2340
+    },
+    {
+     "minQty": 125,
+     "unitPriceCents": 2060
+    },
+    {
+     "minQty": 500,
+     "unitPriceCents": 1820
+    }
+   ],
+   "stock": 720,
+   "image": "sleeve",
+   "badge": null,
+   "ratingAverage": 4.4,
+   "reviewCount": 198,
+   "specs": [
+    {
+     "label": "Fits",
+     "value": "Up to 14 in"
+    },
+    {
+     "label": "Material",
+     "value": "Wool felt"
+    },
+    {
+     "label": "Case pack",
+     "value": "25 units"
+    }
+   ]
+  },
+  {
+   "branch": 1,
+   "title": "Striped crew socks, 5 pairs",
+   "description": "Combed cotton socks with a cushioned heel. Each pack carries a hang tag for retail.",
+   "category": "Apparel",
+   "retailPriceCents": 2200,
+   "compareAtCents": null,
+   "tiers": [
+    {
+     "minQty": 60,
+     "unitPriceCents": 1080
+    },
+    {
+     "minQty": 300,
+     "unitPriceCents": 910
+    },
+    {
+     "minQty": 1200,
+     "unitPriceCents": 790
+    }
+   ],
+   "stock": 2200,
+   "image": "socks",
+   "badge": null,
+   "ratingAverage": 0,
+   "reviewCount": 0,
+   "specs": [
+    {
+     "label": "Fabric",
+     "value": "78% cotton"
+    },
+    {
+     "label": "Sizes",
+     "value": "36 to 46"
+    },
+    {
+     "label": "Case pack",
+     "value": "20 packs"
+    }
+   ]
+  }
+ ]
+}

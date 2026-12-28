@@ -9,7 +9,7 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Marketplace",
+  title: { default: "Marketplace", template: "%s | Marketplace" },
   description: "Buy one at the retail price, or order by the case at wholesale.",
 };
 

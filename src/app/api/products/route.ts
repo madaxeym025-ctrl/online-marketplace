@@ -1,34 +1,13 @@
 import { z } from "zod";
-import { pageQuery, readQuery, route } from "@/lib/api";
-import { CATEGORIES } from "@/lib/constants";
-import { Branch, Product } from "@/models";
+import { objectId, route } from "@/lib/api";
+import { productsByIds, searchCatalog } from "@/lib/catalog";
+import { parseCatalog } from "@/lib/catalog-params";
 
-const SORTS = {
-  newest: { createdAt: -1 },
-  "price-low": { retailPriceCents: 1 },
-  "price-high": { retailPriceCents: -1 },
-  rating: { ratingAverage: -1 },
-} as const;
-
-const query = z.object({
-  ...pageQuery,
-  q: z.string().trim().max(100).optional(),
-  category: z.enum(CATEGORIES).optional(),
-  sort: z.enum(["newest", "price-low", "price-high", "rating"]).default("newest"),
-});
-
-/** The public catalog: products of ACTIVE branches only. */
+/** The public catalog: products of ACTIVE branches only. `?ids=a,b` returns just those, for the cart. */
 export const GET = route(async (request) => {
-  const { q, category, sort, page, limit } = readQuery(request, query);
-  const branches = await Branch.find({ status: "ACTIVE" }).distinct("_id");
-  const filter = {
-    branchId: { $in: branches },
-    ...(category && { category }),
-    ...(q && { $text: { $search: q } }),
-  };
-  const [items, total] = await Promise.all([
-    Product.find(filter).sort({ ...SORTS[sort], _id: 1 }).skip((page - 1) * limit).limit(limit).lean(),
-    Product.countDocuments(filter),
-  ]);
-  return { items, total, page, limit };
+  const ids = request.nextUrl.searchParams.get("ids");
+  if (ids !== null) {
+    return { items: await productsByIds(z.array(objectId).max(100).parse(ids.split(",").filter(Boolean))) };
+  }
+  return searchCatalog(parseCatalog(request.nextUrl.searchParams));
 });

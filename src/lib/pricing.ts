@@ -46,6 +46,28 @@ export function shippingFor(
   return parcel + (sum("WHOLESALE") > 0 ? SHIPPING.freightCents : 0);
 }
 
+export type StockStatus = "In Stock" | "Low Stock" | "Out of Stock";
+/** Low Stock means there is not enough left for one wholesale order. */
+export const LOW_STOCK_WITHOUT_MOQ = 10;
+export function stockStatus(stock: number, moq: number | null): StockStatus {
+  if (stock <= 0) return "Out of Stock";
+  return stock < (moq ?? LOW_STOCK_WITHOUT_MOQ) ? "Low Stock" : "In Stock";
+}
+
+/** The next price break worth pointing out. `cheaper` = more units cost less than this quantity. */
+export function nextBreak(
+  product: { retailPriceCents: number; tiers: readonly PriceTier[]; stock: number },
+  quantity: number,
+) {
+  const next = product.tiers.find((t) => t.minQty > quantity);
+  if (!next || next.minQty > product.stock || quantity < 1) return null;
+  const now = priceFor(product.retailPriceCents, product.tiers, quantity).totalCents;
+  const thenCents = next.minQty * next.unitPriceCents;
+  if (thenCents <= now) return { quantity: next.minQty, cheaper: true, totalCents: thenCents, unitPriceCents: next.unitPriceCents };
+  if (quantity * 2 < next.minQty) return null;
+  return { quantity: next.minQty, cheaper: false, totalCents: thenCents, unitPriceCents: next.unitPriceCents };
+}
+
 export function commissionFor(subtotalCents: number, bps: number = COMMISSION_BPS) {
   return Math.round((subtotalCents * bps) / 10_000);
 }
