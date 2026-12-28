@@ -48,7 +48,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
           return {
             key: id,
             cells: [
-              <span key="t" className="flex min-w-[200px] items-center gap-3"><Photo src={p.images[0]?.url} className="size-10 shrink-0 rounded-control bg-canvas" /><Link href={`${path}/${id}`} className="font-semibold hover:underline">{p.title}</Link></span>,
+              <span key="t" className="flex min-w-[200px] items-center gap-3"><Photo src={p.images[0]?.url} width={160} className="size-10 shrink-0 rounded-control bg-canvas" /><Link href={`${path}/${id}`} className="font-semibold hover:underline">{p.title}</Link></span>,
               ...(superAdmin ? [names.get(String(p.branchId)) ?? "Removed branch"] : []),
               money(p.retailPriceCents),
               p.moq ? num(p.moq) : "None",

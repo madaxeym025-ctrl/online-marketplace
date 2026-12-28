@@ -5,12 +5,14 @@ import { connection } from "next/server";
 import { cache } from "react";
 import { Branch, BranchOrder, branchOrderMatch, ContactMessage, Order, QuoteRequest } from "@/models";
 import { branchScope, getActor, type Actor } from "./auth";
+import { expireOrdersLater } from "./order-expiry";
 
 export type Staff = Actor & { role: "SUPER_ADMIN" | "SUB_ADMIN" };
 export const PAGE_SIZE = 20;
 
 const currentActor = cache(async () => {
   await connection();
+  expireOrdersLater();
   return getActor();
 });
 

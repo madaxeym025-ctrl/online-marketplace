@@ -5,6 +5,9 @@ export const money = (cents: number) => usd.format(cents / 100);
 export const num = (n: number) => n.toLocaleString("en-US");
 export const units = (n: number) => `${num(n)} ${n === 1 ? "unit" : "units"}`;
 export const percentBelow = (price: number, reference: number) => Math.round((1 - price / reference) * 100);
+const minute = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Mogadishu" });
+/** With the time, on East Africa Time. */
+export const formatDateTime = (date: Date) => `${minute.format(date)} EAT`;
 export const formatDate = (date: Date) => day.format(date);
 /** "12.50" becomes 1250 cents. Returns null for anything that is not a price. */
 export const parseMoney = (text: string) => {

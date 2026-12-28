@@ -1,8 +1,9 @@
 "use client";
 
-import { ClipboardList, FileText, Inbox, LayoutDashboard, Package, Receipt, Store } from "lucide-react";
+import { ClipboardList, FileText, Inbox, LayoutDashboard, Package, Receipt, Settings, Store, Wallet } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 const ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, superOnly: true },
@@ -12,12 +13,20 @@ const ITEMS = [
   { href: "/admin/messages", label: "Messages", icon: Inbox, count: "messages" },
   { href: "/admin/quotes", label: "Quotes", icon: FileText, count: "quotes" },
   { href: "/admin/branches", label: "Branches and staff", icon: Store, superOnly: true },
+  { href: "/admin/payouts", label: "Payouts", icon: Wallet, superOnly: true },
+  { href: "/admin/settings", label: "Settings", icon: Settings, superOnly: true },
 ] as const;
 
 export function AdminNav({ superAdmin, counts }: { superAdmin: boolean; counts: Record<"orders" | "restock" | "messages" | "quotes", number> }) {
   const path = usePathname();
+  const nav = useRef<HTMLElement>(null);
+  // On a phone the menu scrolls sideways: bring the current page into view.
+  useEffect(() => {
+    const current = nav.current?.querySelector<HTMLElement>("[aria-current]");
+    if (nav.current && current) nav.current.scrollLeft = current.offsetLeft - (nav.current.clientWidth - current.offsetWidth) / 2;
+  }, [path]);
   return (
-    <nav aria-label="Dashboard" className="relative flex gap-0.5 max-[899px]:overflow-x-auto min-[900px]:flex-col">
+    <nav ref={nav} aria-label="Dashboard" className="relative flex gap-0.5 max-[899px]:overflow-x-auto min-[900px]:flex-col">
       {ITEMS.filter((i) => superAdmin || !("superOnly" in i)).map((item) => {
         const waiting = "count" in item ? counts[item.count] : 0;
         const on = item.href === "/admin" ? path === "/admin" : path.startsWith(item.href);

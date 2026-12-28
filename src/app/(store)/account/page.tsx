@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import { PasswordForm, SignOutButton } from "@/components/account-actions";
 import { Badge, ButtonLink, cx, Empty, Loading, panel, wrap } from "@/components/ui";
 import { getActor } from "@/lib/auth";
-import { formatDate, money, num } from "@/lib/format";
+import { formatDate, formatDateTime, money, num } from "@/lib/format";
+import { payBy } from "@/lib/pricing";
 import { Order } from "@/models";
 
 export const metadata: Metadata = { title: "Your account" };
@@ -19,7 +20,7 @@ const DELIVERY = { PENDING: "Not shipped", SHIPPED: "Shipped", DELIVERED: "Deliv
 
 async function Orders({ customerId }: { customerId: NonNullable<Awaited<ReturnType<typeof getActor>>>["id"] }) {
   const orders = await Order.find({ customerId })
-    .select("reference createdAt totalCents items.title items.quantity items.branchId payment.status branches.branchId branches.fulfilmentStatus")
+    .select("reference createdAt totalCents items.title items.quantity items.branchId payment.status payment.method payment.expiredAt branches.branchId branches.fulfilmentStatus")
     .sort({ createdAt: -1 })
     .limit(50)
     .lean();
@@ -28,13 +29,15 @@ async function Orders({ customerId }: { customerId: NonNullable<Awaited<ReturnTy
     <ul className="flex flex-col gap-3">
       {orders.map((order) => {
         const status = order.payment?.status ?? "PENDING";
-        const [tone, label] = PAYMENT[status];
+        const [tone, label] = order.payment?.expiredAt ? (["neutral", "Not paid in time"] as const) : PAYMENT[status];
+        const due = status === "PENDING" && order.payment ? payBy(order.createdAt, order.payment.method) : null;
         return (
           <li key={String(order._id)} className={cx(panel, "flex flex-col gap-3 p-4")}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1"><b className="font-semibold">{order.reference}</b><span className="text-text-secondary">{formatDate(order.createdAt)}</span><Badge tone={tone} dot={tone !== "neutral"}>{label}</Badge></div>
               <b className="text-price tabular-nums">{money(order.totalCents)}</b>
             </div>
+            {due && <p className="text-text-secondary">Pay by {formatDateTime(due)}, or the order ends.</p>}
             <ul className="border-t border-border pt-3">
               {order.items.map((item, i) => {
                 const part = order.branches.find((b) => b.branchId.equals(item.branchId));

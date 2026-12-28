@@ -1,4 +1,4 @@
-import { COMMISSION_BPS, SHIPPING } from "./constants";
+import { PAYMENT_HOURS, type ShippingPrices } from "./constants";
 
 /** All money is integer US cents. Quantity alone decides the price. */
 export interface PriceTier {
@@ -34,16 +34,17 @@ export function tierProblem(retailPriceCents: number, tiers: readonly PriceTier[
 export function shippingFor(
   lines: readonly { pricing: "RETAIL" | "WHOLESALE"; totalCents: number }[],
   speed: "STANDARD" | "EXPRESS",
+  prices: ShippingPrices,
 ) {
   const sum = (pricing: string) =>
     lines.filter((l) => l.pricing === pricing).reduce((total, l) => total + l.totalCents, 0);
   const retail = sum("RETAIL");
   let parcel = 0;
   if (retail > 0) {
-    if (speed === "EXPRESS") parcel = SHIPPING.expressCents;
-    else if (retail < SHIPPING.freeStandardFromCents) parcel = SHIPPING.standardCents;
+    if (speed === "EXPRESS") parcel = prices.expressCents;
+    else if (retail < prices.freeStandardFromCents) parcel = prices.standardCents;
   }
-  return parcel + (sum("WHOLESALE") > 0 ? SHIPPING.freightCents : 0);
+  return parcel + (sum("WHOLESALE") > 0 ? prices.freightCents : 0);
 }
 
 export type StockStatus = "In Stock" | "Low Stock" | "Out of Stock";
@@ -68,6 +69,12 @@ export function nextBreak(
   return { quantity: next.minQty, cheaper: false, totalCents: thenCents, unitPriceCents: next.unitPriceCents };
 }
 
-export function commissionFor(subtotalCents: number, bps: number = COMMISSION_BPS) {
+export function commissionFor(subtotalCents: number, bps: number) {
   return Math.round((subtotalCents * bps) / 10_000);
+}
+
+/** When an unpaid order ends, or null if its method has no limit. */
+export function payBy(createdAt: Date, method: string) {
+  const hours = method in PAYMENT_HOURS ? PAYMENT_HOURS[method as keyof typeof PAYMENT_HOURS] : null;
+  return hours === null ? null : new Date(createdAt.getTime() + hours * 3_600_000);
 }

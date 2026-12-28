@@ -120,11 +120,15 @@ export const Loading = ({ className = "min-h-[60vh]" }: { className?: string }) 
   </div>
 );
 
+/** Cloudinary sends a photo of this width, in the lightest format the browser reads. Other hosts have no such option. */
+const sized = (src: string, width: number) =>
+  src.startsWith("https://res.cloudinary.com/") ? src.replace("/image/upload/", `/image/upload/c_limit,w_${width},f_auto,q_auto/`) : src;
+
 /** Product photos can come from any https host, so they bypass next/image, which needs a host list. */
-export function Photo({ src, alt = "", className }: { src?: string; alt?: string; className?: string }) {
+export function Photo({ src, alt = "", width = 640, className }: { src?: string; alt?: string; width?: number; className?: string }) {
   if (!src) return <div className={cx("bg-canvas", className)} />;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt={alt} loading="lazy" className={cx("object-contain mix-blend-multiply", className)} />;
+  return <img src={sized(src, width)} alt={alt} loading="lazy" className={cx("object-contain mix-blend-multiply", className)} />;
 }
 
 /* ---------- Form fields ---------- */

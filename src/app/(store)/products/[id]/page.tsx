@@ -9,9 +9,9 @@ import { Gallery } from "@/components/gallery";
 import { ProductGrid } from "@/components/product-card";
 import { Badge, cx, Loading, panel, StarRating, StockBadge, wrap } from "@/components/ui";
 import { getProduct, relatedProducts } from "@/lib/catalog";
-import { SHIPPING } from "@/lib/constants";
 import { money, num, units } from "@/lib/format";
 import { stockStatus } from "@/lib/pricing";
+import { getSettings } from "@/lib/settings";
 
 type Props = PageProps<"/products/[id]">;
 
@@ -23,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 async function ProductDetails({ params }: { params: Props["params"] }) {
   const product = await getProduct((await params).id);
   if (!product) notFound();
-  const related = await relatedProducts(product);
+  const [related, { shipping }] = await Promise.all([relatedProducts(product), getSettings()]);
+  const { standardCents: parcel, freeStandardFromCents: freeFrom, freightCents: freight } = shipping;
   return (
     <>
       <nav aria-label="Breadcrumb" className="-mb-3 flex items-center gap-1 text-small text-text-secondary">
@@ -48,7 +49,7 @@ async function ProductDetails({ params }: { params: Props["params"] }) {
           <h2 className="text-card-title-h3">Description</h2>
           <p className="max-w-[65ch] text-[16px]/[26px] whitespace-pre-line">{product.description || "No description yet."}</p>
           <h2 className="mt-3 text-card-title-h3">Delivery</h2>
-          <p className="max-w-[65ch]">Retail quantities ship as a parcel for {money(SHIPPING.standardCents)}, or free from {money(SHIPPING.freeStandardFromCents)}. Wholesale quantities ship by freight for a flat {money(SHIPPING.freightCents)} an order.</p>
+          <p className="max-w-[65ch]">Retail quantities ship as a parcel{parcel && freeFrom ? ` for ${money(parcel)}, or free from ${money(freeFrom)}` : " for free"}. Wholesale quantities ship by freight for {freight ? `a flat ${money(freight)} an order` : "free"}.</p>
         </div>
         {product.specs.length > 0 && (
           <div>

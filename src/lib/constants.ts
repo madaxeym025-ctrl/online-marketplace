@@ -35,13 +35,18 @@ export const MOBILE_MONEY_PROVIDERS = [
 /** "EVC Plus", "evc-plus" and "EVCPLUS" are one provider. Receipts are unique per provider. */
 export const normalizeProvider = (value: string) => value.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
-/** Shipping, in US cents. Retail items go by parcel, wholesale items by freight. */
+/** How long an order waits for its payment. After that it fails and its units go back into stock. */
+export const PAYMENT_HOURS = { MOBILE_MONEY: 24, BANK_TRANSFER: 72 } as const;
+
+/** Defaults until a Super Admin saves the settings. Shipping, in US cents. Retail items go by parcel, wholesale items by freight. */
 export const SHIPPING = {
   standardCents: 900,
   expressCents: 2400,
   freightCents: 12_000,
   freeStandardFromCents: 15_000,
 } as const;
+
+export type ShippingPrices = Record<keyof typeof SHIPPING, number>;
 
 export const CONTACT_TOPICS = [
   "A retail order",
@@ -52,5 +57,5 @@ export const CONTACT_TOPICS = [
 
 export const INBOX_STATUSES = ["UNASSIGNED", "ASSIGNED", "REPLIED"] as const;
 
-/** Platform commission in basis points: 1000 = 10%. Charged on items, not on shipping. */
+/** The default platform commission, in basis points: 1000 = 10%. Charged on items, not on shipping. */
 export const COMMISSION_BPS = 1000;

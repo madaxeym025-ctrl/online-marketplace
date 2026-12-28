@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { idFrom, readBody, route, text } from "@/lib/api";
 import { requireRole } from "@/lib/auth";
-import { returnStock } from "@/lib/checkout";
+import { returnStock } from "@/lib/checkout-stock";
 import { HttpError, notFound } from "@/lib/errors";
 import { Order } from "@/models";
 

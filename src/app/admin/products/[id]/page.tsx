@@ -5,6 +5,7 @@ import { PageTitle } from "@/components/admin/list";
 import { ProductForm } from "@/components/admin/product-form";
 import { branchNames, requireStaff, toId } from "@/lib/admin";
 import { branchScope } from "@/lib/auth";
+import { uploadsEnabled } from "@/lib/cloudinary";
 import { Product } from "@/models";
 
 export const metadata: Metadata = { title: "Edit product" };
@@ -22,6 +23,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         </FormDialog>
       </PageTitle>
       <ProductForm
+        canUpload={uploadsEnabled()}
         product={{
           id: String(p._id),
           branchName: names.get(String(p.branchId)) ?? "",

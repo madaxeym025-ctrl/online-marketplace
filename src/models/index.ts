@@ -7,3 +7,5 @@ export { branchOrderMatch, findOrdersForBranch, Order } from "./Order";
 export { ContactMessage } from "./ContactMessage";
 export { QuoteRequest } from "./QuoteRequest";
 export { RateLimit } from "./RateLimit";
+export { Settings } from "./Settings";
+export { Payout } from "./Payout";

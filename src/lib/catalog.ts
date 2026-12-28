@@ -6,6 +6,7 @@ import { Branch, Product } from "@/models";
 import { MOQ_BANDS, STOCK_STATUSES, type CatalogProduct, type CatalogQuery } from "./catalog-params";
 import { CATEGORIES } from "./constants";
 import { connectToDatabase } from "./mongodb";
+import { expireOrdersLater } from "./order-expiry";
 import { LOW_STOCK_WITHOUT_MOQ } from "./pricing";
 
 type Match = Record<string, unknown>;
@@ -13,6 +14,7 @@ type Match = Record<string, unknown>;
 /** The ACTIVE branches. Only their products are for sale. */
 const activeBranches = cache(async () => {
   await connection();
+  expireOrdersLater();
   await connectToDatabase();
   const branches = await Branch.find({ status: "ACTIVE" }).select("name").lean();
   return {

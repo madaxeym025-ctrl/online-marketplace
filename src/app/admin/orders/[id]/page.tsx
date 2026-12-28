@@ -8,7 +8,8 @@ import { deliveryStatus, StatusBadge } from "@/components/admin/status";
 import { cx, Note, panel } from "@/components/ui";
 import { branchNames, requireStaff, toId } from "@/lib/admin";
 import { MOBILE_MONEY_PROVIDERS } from "@/lib/constants";
-import { formatDate, money, num } from "@/lib/format";
+import { formatDate, formatDateTime, money, num } from "@/lib/format";
+import { payBy } from "@/lib/pricing";
 import { findOrdersForBranch, Order } from "@/models";
 
 export const metadata: Metadata = { title: "Order" };
@@ -85,6 +86,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const { payment } = order;
   const mobile = payment.mobileMoney;
   const url = `/api/admin/orders/${orderId}/payment`;
+  const due = payment.status === "PENDING" ? payBy(order.createdAt, payment.method) : null;
   const unshipped = order.branches.every((b) => b.fulfilmentStatus === "PENDING");
   return (
     <>
@@ -116,7 +118,9 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
               ["Receipt", mobile?.transactionId],
               ["Charged", mobile?.chargedAmount && `${mobile.chargedAmount.toLocaleString("en-US")} ${mobile.chargedCurrency ?? ""}`],
               ["Ordered", formatDate(order.createdAt)],
+              ["Pay by", due && formatDateTime(due)],
               ["Paid", payment.paidAt && formatDate(payment.paidAt)],
+              ["Ended", payment.expiredAt && `Not paid in time, ${formatDateTime(payment.expiredAt)}`],
               ["Reason", mobile?.failureReason],
             ]} />
             {payment.status === "PENDING" && (

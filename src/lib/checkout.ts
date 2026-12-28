@@ -1,19 +1,15 @@
 import "server-only";
 import type { Types } from "mongoose";
 import { Branch, Order, Product } from "@/models";
+import { returnStock, type StockLine } from "./checkout-stock";
 import { HttpError } from "./errors";
+import { expireOrders } from "./order-expiry";
 import { priceFor, shippingFor } from "./pricing";
+import { getSettings } from "./settings";
 
 /** What a customer may see of an order: not the commission or the branch payouts. */
 export const CUSTOMER_FIELDS =
   "-commissionBps -commissionCents -branches.commissionCents -branches.payoutCents -__v";
-
-type StockLine = { productId: Types.ObjectId; quantity: number };
-
-export const returnStock = (lines: readonly StockLine[]) =>
-  Promise.all(
-    lines.map((l) => Product.updateOne({ _id: l.productId }, { $inc: { stock: l.quantity } })),
-  );
 
 interface CheckoutInput {
   items: StockLine[];
@@ -27,6 +23,8 @@ interface CheckoutInput {
 
 /** Prices come from the database, never from the request. `customerId` null = guest. */
 export async function placeOrder(input: CheckoutInput, customerId: Types.ObjectId | null) {
+  await expireOrders(); // Units held by orders that ran out of time can be sold again.
+  const { shipping, commissionBps } = await getSettings();
   const products = await Product.find({ _id: { $in: input.items.map((i) => i.productId) } }).lean();
   const active = await Branch.find({ _id: { $in: products.map((p) => p.branchId) }, status: "ACTIVE" })
     .select("_id")
@@ -54,7 +52,7 @@ export async function placeOrder(input: CheckoutInput, customerId: Types.ObjectI
     };
   });
 
-  const shippingCents = shippingFor(lines, input.shippingSpeed);
+  const shippingCents = shippingFor(lines, input.shippingSpeed, shipping);
   const totalCents = lines.reduce((sum, l) => sum + l.totalCents, shippingCents);
   if (input.expectedTotalCents !== undefined && input.expectedTotalCents !== totalCents) {
     throw new HttpError(409, "A price changed since you opened this page. Check the new total and try again.");
@@ -80,6 +78,7 @@ export async function placeOrder(input: CheckoutInput, customerId: Types.ObjectI
       payment: input.payment,
       items: lines,
       shippingCents,
+      commissionBps,
     });
     return order._id;
   } catch (error) {

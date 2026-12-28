@@ -1,13 +1,15 @@
 import { Banknote, FileText, Layers, Truck } from "lucide-react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { categoryHref } from "@/components/footer";
 import { AddButton, ProductGrid } from "@/components/product-card";
 import { ShopButtons } from "@/components/shop-buttons";
 import { Badge, ButtonLink, cx, Empty, Loading, panel, Photo, wrap } from "@/components/ui";
 import { homeCatalog } from "@/lib/catalog";
-import { SHIPPING, type CATEGORIES } from "@/lib/constants";
+import type { CATEGORIES } from "@/lib/constants";
 import { money, num, percentBelow } from "@/lib/format";
+import { getSettings } from "@/lib/settings";
 
 const CATEGORY_ART: Record<(typeof CATEGORIES)[number], string> = {
   Electronics: "speaker",
@@ -17,8 +19,13 @@ const CATEGORY_ART: Record<(typeof CATEGORIES)[number], string> = {
   Apparel: "tee",
   Packaging: "cartons",
 };
+async function FreeDelivery() {
+  await connection();
+  const { standardCents, freeStandardFromCents: from } = (await getSettings()).shipping;
+  return from && standardCents ? `Free parcel delivery from ${money(from)}` : "Free parcel delivery";
+}
 const TRUST = [
-  [Truck, `Free parcel delivery from ${money(SHIPPING.freeStandardFromCents)}`, "On retail items. Wholesale ships by freight."],
+  [Truck, <Suspense key="free" fallback="Free parcel delivery on larger orders"><FreeDelivery /></Suspense>, "On retail items. Wholesale ships by freight."],
   [Layers, "Prices drop by quantity", "The cart applies the best tier by itself."],
   [Banknote, "Pay by Mobile Money or bank", "EVC Plus, Zaad, Sahal and M-Pesa."],
   [FileText, "Quotes for large orders", "Ask about volume, print and delivery dates."],
@@ -130,7 +137,7 @@ export default function HomePage() {
       <section aria-label="Why buy here" className="border-t border-border bg-surface">
         <div className={cx(wrap, "grid gap-6 py-8 min-[640px]:grid-cols-2 min-[1160px]:grid-cols-4")}>
           {TRUST.map(([Icon, title, text]) => (
-            <div key={title} className="flex gap-3"><Icon size={24} className="shrink-0 text-text-secondary" aria-hidden /><div><b className="font-semibold">{title}</b><span className="block text-small text-text-secondary">{text}</span></div></div>
+            <div key={text} className="flex gap-3"><Icon size={24} className="shrink-0 text-text-secondary" aria-hidden /><div><b className="font-semibold">{title}</b><span className="block text-small text-text-secondary">{text}</span></div></div>
           ))}
         </div>
       </section>

@@ -9,7 +9,8 @@ import { CATEGORIES } from "@/lib/constants";
 import { moneyInput, num, parseMoney, percentBelow } from "@/lib/format";
 import { tierProblem } from "@/lib/pricing";
 import { send } from "@/lib/request";
-import { Button, ButtonLink, cx, Note, panel, Photo, SelectField, TextArea, TextField } from "../ui";
+import { PhotoList, type PhotoRow } from "./photo-list";
+import { Button, ButtonLink, cx, Note, panel, SelectField, TextArea, TextField } from "../ui";
 
 type Editable = Pick<CatalogProduct, "id" | "branchName" | "title" | "description" | "category" | "retailPriceCents" | "compareAtCents" | "tiers" | "stock" | "images" | "specs" | "badge">;
 
@@ -31,7 +32,7 @@ const Remove = ({ label, onClick, disabled }: { label: string; onClick: () => vo
 const Add = ({ children, onClick, disabled }: { children: ReactNode; onClick: () => void; disabled?: boolean }) => <div><Button size="sm" variant="ghost" disabled={disabled} onClick={onClick}><Plus size={16} aria-hidden />{children}</Button></div>;
 const wholeNumber = (text: string) => (/^\d{1,9}$/.test(text.trim()) ? Number(text) : null);
 
-export function ProductForm({ product, branches }: { product?: Editable; branches?: { value: string; label: string }[] }) {
+export function ProductForm({ product, branches, canUpload }: { product?: Editable; canUpload: boolean; branches?: { value: string; label: string }[] }) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const [busy, setBusy] = useState(false);
@@ -40,7 +41,7 @@ export function ProductForm({ product, branches }: { product?: Editable; branche
   const [bulk, setBulk] = useState(!product || product.tiers.length > 0);
   const [price, setPrice] = useState(moneyInput(product?.retailPriceCents));
   const tiers = useRows(product?.tiers.length ? product.tiers.map((t) => ({ min: String(t.minQty), price: moneyInput(t.unitPriceCents) })) : [{ min: "", price: "" }]);
-  const images = useRows(product?.images ?? [{ url: "", alt: "" }]);
+  const [images, setImages] = useState<PhotoRow[]>(() => product?.images.map((im, key) => ({ ...im, key })) ?? (canUpload ? [] : [{ key: 0, url: "", alt: "", link: true }]));
   const specs = useRows(product?.specs ?? []);
   const retail = parseMoney(price) ?? 0;
 
@@ -72,12 +73,13 @@ export function ProductForm({ product, branches }: { product?: Editable; branche
     });
     const ladderProblem = retail && !Object.keys(problems).some((k) => k.startsWith("tiers")) ? tierProblem(retail, ladder) : null;
     if (ladderProblem) problems.tiers = ladderProblem;
+    const uploading = images.some((r) => r.busy);
     setFields(problems);
-    setError(Object.keys(problems).length ? "Fix the marked fields to save." : "");
-    if (Object.keys(problems).length) return;
+    setError(Object.keys(problems).length ? "Fix the marked fields to save." : uploading ? "Wait until the photos are uploaded." : "");
+    if (Object.keys(problems).length || uploading) return;
 
     // Empty rows are dropped here, and errors come back by position among the rows that were sent.
-    const sentImages = images.rows.filter((r) => r.url.trim());
+    const sentImages = images.filter((r) => r.url.trim());
     const sentSpecs = specs.rows.filter((r) => r.label.trim() || r.value.trim());
     setBusy(true);
     const result = await send(product ? "PATCH" : "POST", product ? `/api/admin/products/${product.id}` : "/api/admin/products", {
@@ -152,18 +154,7 @@ export function ProductForm({ product, branches }: { product?: Editable; branche
         )}
       </Section>
       <Section title="Photos">
-        <p className="text-text-secondary">Paste links to photos that are already online. The first one is the main photo.</p>
-        {images.rows.map((r, i) => (
-          <div key={r.key} className="grid grid-cols-[64px_minmax(0,1fr)_40px] items-start gap-3">
-            <Photo src={/^(https:\/\/|\/samples\/)/.test(r.url.trim()) ? r.url.trim() : undefined} className="mt-6 size-16 rounded-control bg-canvas" />
-            <div className="grid items-start gap-3 min-[640px]:grid-cols-2">
-              <TextField id={`p-image-${r.key}`} label={`Photo ${i + 1} link`} inputMode="url" value={r.url} placeholder="https://" onChange={(e) => images.set(r.key, { url: e.target.value })} error={fields[`images.${r.key}.url`]} />
-              <TextField id={`p-alt-${r.key}`} label="What it shows" optional maxLength={200} value={r.alt} onChange={(e) => images.set(r.key, { alt: e.target.value })} error={fields[`images.${r.key}.alt`]} />
-            </div>
-            <Remove label={`Remove photo ${i + 1}`} onClick={() => images.remove(r.key)} />
-          </div>
-        ))}
-        <Add disabled={images.rows.length >= 8} onClick={() => images.add({ url: "", alt: "" })}>Add photo</Add>
+        <PhotoList rows={images} setRows={setImages} canUpload={canUpload} fields={fields} />
       </Section>
       <Section title="Details">
         {specs.rows.map((r, i) => (

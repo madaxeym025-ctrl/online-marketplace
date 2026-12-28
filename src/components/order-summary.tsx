@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
+import type { ShippingPrices } from "@/lib/constants";
 import { money } from "@/lib/format";
 import { cartTotals, type CartLine } from "@/lib/use-cart-lines";
 import { cx, panel } from "./ui";
 
-export function OrderSummary({ lines, speed = "STANDARD", children }: { lines: CartLine[]; speed?: "STANDARD" | "EXPRESS"; children: ReactNode }) {
-  const t = cartTotals(lines, speed);
+export function OrderSummary({ lines, shipping, speed = "STANDARD", children }: { lines: CartLine[]; shipping: ShippingPrices; speed?: "STANDARD" | "EXPRESS"; children: ReactNode }) {
+  const t = cartTotals(lines, speed, shipping);
   const row = (label: string, value: string) => <div className="flex justify-between py-1.5"><dt>{label}</dt><dd>{value}</dd></div>;
   return (
     <aside className={cx(panel, "flex flex-col gap-4 p-4 min-[640px]:p-6 min-[900px]:sticky min-[900px]:top-28")}>

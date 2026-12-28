@@ -29,7 +29,7 @@ export function CartView() {
         <ul className="flex flex-col gap-3">
           {lines.map(({ product: p, ...l }) => (
             <li key={p.id} className={cx(panel, "grid grid-cols-[72px_minmax(0,1fr)_44px] items-center gap-x-4 gap-y-3 p-3 min-[640px]:p-4 min-[1160px]:grid-cols-[88px_minmax(0,1fr)_148px_120px_44px]")}>
-              <Photo src={p.images[0]?.url} className="aspect-square w-full rounded-control bg-canvas" />
+              <Photo src={p.images[0]?.url} width={200} className="aspect-square w-full rounded-control bg-canvas" />
               <div className="flex min-w-0 flex-col items-start gap-1">
                 <Link href={`/products/${p.id}`} className="font-semibold hover:underline">{p.title}</Link>
                 <span className="text-text-secondary">{p.branchName}</span>
@@ -48,7 +48,7 @@ export function CartView() {
           ))}
         </ul>
       </div>
-      <OrderSummary lines={lines}>
+      <OrderSummary lines={lines} shipping={cart.shipping}>
         {blocked ? <Button size="lg" disabled>Go to checkout</Button> : <ButtonLink size="lg" href="/checkout">Go to checkout</ButtonLink>}
       </OrderSummary>
     </div>

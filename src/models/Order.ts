@@ -97,6 +97,8 @@ const orderSchema = new Schema(
       method: { type: String, enum: PAYMENT_METHODS, required: true },
       status: { type: String, enum: PAYMENT_STATUSES, default: "PENDING", required: true },
       paidAt: { type: Date, default: null },
+      /** Set when the order failed because nobody paid in time. See lib/order-expiry.ts. */
+      expiredAt: { type: Date, default: null },
       mobileMoney: { type: mobileMoneySchema },
     },
   },
