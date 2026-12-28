@@ -11,7 +11,7 @@ const input = z.object({ email, password: z.string().min(1, "Enter your password
 
 export const POST = route(async (request) => {
   const body = await readBody(request, input);
-  await rateLimit(`login-ip:${clientIp(request)}`, 50, 900);
+  await rateLimit(`login-ip:${clientIp(request)}`, 200, 900);
   await rateLimit(`login:${body.email}`, 10, 900);
 
   const user = await User.findOne({ email: body.email }).select("+passwordHash +sessionVersion").lean();

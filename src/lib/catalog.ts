@@ -155,3 +155,10 @@ export const homeCatalog = cache(async () => {
   ]);
   return { deals, lots, popular, categories: CATEGORIES.map((name, i) => ({ name, count: counts[i] })) };
 });
+
+/** For the sitemap, which may hold 50,000 links. */
+export async function productLinks() {
+  const { filter } = await activeBranches();
+  const rows = await Product.find(filter).sort({ _id: -1 }).limit(45_000).select("updatedAt").lean();
+  return rows.map((p) => ({ id: String(p._id), updatedAt: p.updatedAt }));
+}

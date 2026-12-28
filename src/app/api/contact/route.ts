@@ -13,7 +13,7 @@ const input = z.strictObject({
 });
 
 export const POST = route(async (request) => {
-  await rateLimit(`contact:${clientIp(request)}`, 10, 3600);
+  await rateLimit(`contact:${clientIp(request)}`, 30, 3600);
   await ContactMessage.create(await readBody(request, input));
   return { ok: true };
 }, 201);

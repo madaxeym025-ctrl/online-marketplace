@@ -14,7 +14,7 @@ const input = z.strictObject({
 
 /** Goes to the Super Admin inbox, not to the selling branch. */
 export const POST = route(async (request) => {
-  await rateLimit(`quote:${clientIp(request)}`, 10, 3600);
+  await rateLimit(`quote:${clientIp(request)}`, 30, 3600);
   const body = await readBody(request, input);
   const product = await Product.findById(body.productId).select("title branchId").lean();
   if (!product || !(await Branch.exists({ _id: product.branchId, status: "ACTIVE" }))) throw notFound("Product");

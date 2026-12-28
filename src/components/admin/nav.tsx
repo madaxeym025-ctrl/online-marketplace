@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardList, FileText, Inbox, LayoutDashboard, Package, Receipt, Settings, Store, Wallet } from "lucide-react";
+import { ClipboardList, FileText, Inbox, LayoutDashboard, Package, Receipt, Settings, Store, Users, Wallet } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -13,6 +13,7 @@ const ITEMS = [
   { href: "/admin/messages", label: "Messages", icon: Inbox, count: "messages" },
   { href: "/admin/quotes", label: "Quotes", icon: FileText, count: "quotes" },
   { href: "/admin/branches", label: "Branches and staff", icon: Store, superOnly: true },
+  { href: "/admin/customers", label: "Customers", icon: Users, superOnly: true },
   { href: "/admin/payouts", label: "Payouts", icon: Wallet, superOnly: true },
   { href: "/admin/settings", label: "Settings", icon: Settings, superOnly: true },
 ] as const;

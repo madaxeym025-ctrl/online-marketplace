@@ -2,13 +2,18 @@
   "name": "online-marketplace",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "db:seed": "tsx --env-file=.env.local scripts/seed-sample-data.ts",
-    "admin:create": "tsx --env-file=.env.local scripts/create-super-admin.ts"
+    "admin:create": "tsx --env-file=.env.local scripts/create-super-admin.ts",
+    "live:check": "tsx --env-file=.env.live scripts/check-setup.ts",
+    "live:admin": "tsx --env-file=.env.live scripts/create-super-admin.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

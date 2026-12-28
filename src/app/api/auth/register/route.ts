@@ -9,7 +9,7 @@ const input = z.object({ name: text(120), email, password: passwordSchema, phone
 
 /** Always creates a CUSTOMER. Staff accounts are made by a Super Admin. */
 export const POST = route(async (request) => {
-  await rateLimit(`register:${clientIp(request)}`, 10, 3600);
+  await rateLimit(`register:${clientIp(request)}`, 50, 3600);
   const { password, ...profile } = await readBody(request, input);
   const user = await User.create({ ...profile, role: "CUSTOMER", passwordHash: await hashPassword(password) });
   await createSession(user.id, user.sessionVersion);

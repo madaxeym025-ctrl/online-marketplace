@@ -17,7 +17,16 @@ type Props = PageProps<"/products/[id]">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct((await params).id);
-  return product ? { title: product.title, description: product.description } : { title: "Product not for sale" };
+  if (!product) return { title: "Product not for sale", robots: { index: false } };
+  const description = product.description.slice(0, 200) || `${product.title}, ${money(product.retailPriceCents)}.`;
+  const photo = product.images.at(0)?.url;
+  return {
+    title: product.title,
+    description,
+    alternates: { canonical: `/products/${product.id}` },
+    // What WhatsApp and Facebook show when someone shares the link.
+    openGraph: { title: product.title, description, ...(photo && { images: [photo] }) },
+  };
 }
 
 async function ProductDetails({ params }: { params: Props["params"] }) {

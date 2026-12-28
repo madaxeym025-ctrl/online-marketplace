@@ -9,6 +9,7 @@ const idFor = (key: string) => createHash("sha256").update(key).digest("base64ur
 /**
  * Trust this only behind a host that sets x-forwarded-for itself, as Vercel does. Elsewhere a
  * client can fake it, so limits that protect an account also need a key of their own.
+ * Mobile networks put many customers behind one address, so keep limits per IP generous.
  */
 export const clientIp = (request: NextRequest) =>
   request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";

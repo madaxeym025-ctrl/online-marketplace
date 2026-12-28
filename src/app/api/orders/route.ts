@@ -46,7 +46,7 @@ const input = z.strictObject({
 
 /** Checkout. Open to guests. A signed-in customer also finds the order in their account. */
 export const POST = route(async (request) => {
-  await rateLimit(`order:${clientIp(request)}`, 20, 3600);
+  await rateLimit(`order:${clientIp(request)}`, 100, 3600);
   const body = await readBody(request, input);
   const actor = await getActor();
   const id = await placeOrder(body, actor?.role === "CUSTOMER" ? actor.id : null);

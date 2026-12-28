@@ -39,6 +39,7 @@ export function AuthForm({ register }: { register?: boolean }) {
         <Button type="submit" size="lg" loading={busy}>{register ? "Create account" : "Sign in"}</Button>
       </form>
       <p className="text-text-secondary">{register ? <>Already have an account? <Link href="/login" className={link}>Sign in</Link></> : <>New here? <Link href="/register" className={link}>Create an account</Link></>}. You can also check out as a guest.</p>
+      {!register && <p className="text-text-secondary">Forgot your password? <Link href="/contact" className={link}>Contact us</Link> and we will call you to set a new one.</p>}
     </div>
   );
 }
