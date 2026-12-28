@@ -1,0 +1,25 @@
+<!-- @dsCard group="Forms" height=216 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body { margin: 0; padding: var(--space-4); background: var(--canvas); font-family: var(--font-sans); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.row + .row { margin-top: var(--space-3); }
+#root > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.Marketplace;
+function App() {
+  return h("div", null, h(M.TextField, { label: "Product title", placeholder: "Stoneware mug, set of 4", hint: "Shown on two lines in the catalog." }), h(M.TextField, { label: "Price", prefix: "$", inputMode: "decimal", defaultValue: "0.00", error: "Enter a price above $0." }),
+    h(M.TextField, { label: "Description", optional: true, multiline: true, placeholder: "Materials, size, care" }), h(M.TextField, { label: "SKU", disabled: true, defaultValue: "MUG-350-4" }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>

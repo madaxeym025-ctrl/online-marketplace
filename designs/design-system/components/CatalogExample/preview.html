@@ -1,0 +1,58 @@
+<!-- @dsCard group="Examples" height=1054 width=1100 page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body { margin: 0; padding: var(--space-4); background: var(--canvas); font-family: var(--font-sans); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.row + .row { margin-top: var(--space-3); }
+body { padding: var(--space-6); }
+.page { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); color: var(--text-secondary); }
+h1 { margin: 0; color: var(--text-primary); }
+.pills { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0 var(--space-4); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-4); }
+@media (max-width: 760px) { .page { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.Marketplace;
+const svg = s => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' + s + '</svg>');
+const ART = {
+  headphones: svg('<path d="M46 118V98a54 54 0 0 1 108 0v20" fill="none" stroke="#334155" stroke-width="10"/><rect x="34" y="106" width="30" height="50" rx="13" fill="#0f172a"/><rect x="136" y="106" width="30" height="50" rx="13" fill="#0f172a"/><rect x="58" y="110" width="9" height="42" rx="4" fill="#94a3b8"/><rect x="133" y="110" width="9" height="42" rx="4" fill="#94a3b8"/>'),
+  lamp: svg('<ellipse cx="96" cy="164" rx="36" ry="8" fill="#475569"/><path d="M96 162 72 104l42-42" fill="none" stroke="#64748b" stroke-width="7" stroke-linejoin="round"/><circle cx="72" cy="104" r="7" fill="#334155"/><path d="m100 50 26-14 30 46-46 18z" fill="#b45309"/><path d="m110 100 46-18 4 7-46 18z" fill="#fde68a"/>'),
+  mug: svg('<path d="M134 82h14a22 22 0 0 1 0 44h-14" fill="none" stroke="#0f766e" stroke-width="11"/><path d="M52 62h84v72a22 22 0 0 1-22 22H74a22 22 0 0 1-22-22z" fill="#0d9488"/><ellipse cx="94" cy="62" rx="42" ry="9" fill="#115e59"/>'),
+  pack: svg('<path d="M78 52a22 22 0 0 1 44 0" fill="none" stroke="#334155" stroke-width="7"/><rect x="50" y="48" width="100" height="116" rx="28" fill="#475569"/><rect x="62" y="104" width="76" height="48" rx="10" fill="#64748b"/><path d="M62 120h76M66 84h68" stroke="#1e293b" stroke-width="4"/>'),
+  scale: svg('<rect x="34" y="112" width="132" height="42" rx="10" fill="#cbd5e1"/><rect x="26" y="98" width="148" height="16" rx="8" fill="#64748b"/><rect x="74" y="124" width="52" height="19" rx="4" fill="#0f172a"/><path d="M84 134h32" stroke="#e2e8f0" stroke-width="5" stroke-dasharray="6 4"/>'),
+  bottle: svg('<rect x="82" y="34" width="36" height="22" rx="5" fill="#1e293b"/><path d="M80 58h40c0 14 14 16 14 32v62a14 14 0 0 1-14 14H80a14 14 0 0 1-14-14V90c0-16 14-18 14-32z" fill="#1d4ed8"/><path d="M80 98v50" stroke="#93c5fd" stroke-width="6" stroke-linecap="round"/>')
+};
+const PRODUCTS = [
+  { id: 1, title: "Wireless over-ear headphones with 40-hour battery and folding headband", category: "Electronics", price: 89, compareAt: 129, rating: 4.6, reviews: 2184, stock: "In Stock", badge: "Flash Sale", image: ART.headphones, imageAlt: "Black over-ear headphones" },
+  { id: 2, title: "Adjustable desk lamp", category: "Home & Office", price: 42.5, rating: 4.3, reviews: 317, stock: "Low Stock", image: ART.lamp, imageAlt: "Desk lamp with an amber shade" },
+  { id: 3, title: "Stoneware mug, 350 ml, set of 4", category: "Kitchen", price: 28, rating: 4.8, reviews: 5402, stock: "In Stock", badge: "Top Seller", image: ART.mug, imageAlt: "Teal stoneware mug", action: "quickview" },
+  { id: 4, title: "Water-resistant commuter backpack, 22 L", category: "Bags", price: 64.99, rating: 3.9, reviews: 88, stock: "Out of Stock", image: ART.pack, imageAlt: "Grey backpack" },
+  { id: 5, title: "Digital parcel scale, 30 kg capacity", category: "Home & Office", price: 1249, rating: 0, reviews: 0, stock: "In Stock", image: ART.scale, imageAlt: "Parcel scale with a digital display" },
+  { id: 6, title: "Insulated steel bottle, 750 ml", category: "Kitchen", price: 24, rating: 4.4, reviews: 961, stock: "In Stock", image: ART.bottle, imageAlt: "Blue steel bottle" }
+];
+const count = (k, v) => PRODUCTS.filter(p => p[k] === v).length;
+const opts = (k, list) => list.map(v => ({ value: v, label: v, count: count(k, v) }));
+const CATS = ["Electronics", "Home & Office", "Kitchen", "Bags"];
+const GROUPS = [{ id: "category", label: "Category", options: opts("category", CATS) }, { id: "stock", label: "Availability", options: opts("stock", ["In Stock", "Low Stock", "Out of Stock"]) }];
+function App() {
+  const [f, setF] = React.useState({}), has = (k, v) => !(f[k] || []).length || f[k].includes(v), [lo, hi] = f.price || [0, 1500];
+  const shown = PRODUCTS.filter(p => has("category", p.category) && has("stock", p.stock) && p.price >= lo && p.price <= hi);
+  const flip = c => setF({ ...f, category: (f.category || []).includes(c) ? f.category.filter(x => x !== c) : [...(f.category || []), c] });
+  return h("div", { className: "page" },
+    h(M.FilterSidebar, { groups: GROUPS, price: { min: 0, max: 1500, step: 10 }, value: f, onChange: setF }),
+    h("main", null, h("div", { className: "head" }, h("h1", { className: "section-h2" }, "All products"), h("span", { className: "body mk-num" }, shown.length + " results")),
+      h("div", { className: "pills" }, CATS.map(c => h(M.FilterPill, { key: c, label: c, active: (f.category || []).includes(c), onChange: () => flip(c) }))),
+      shown.length ? h("div", { className: "grid" }, shown.map(p => h(M.ProductCard, { key: p.id, ...p }))) : h("p", { className: "body" }, "No products match. Clear a filter to see more.")));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!-- @dsCard group="Forms" height=284 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body { margin: 0; padding: var(--space-4); background: var(--canvas); font-family: var(--font-sans); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.row + .row { margin-top: var(--space-3); }
+#root { max-width: 520px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.Marketplace;
+const svg = s => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' + s + '</svg>');
+const ART = {
+  headphones: svg('<path d="M46 118V98a54 54 0 0 1 108 0v20" fill="none" stroke="#334155" stroke-width="10"/><rect x="34" y="106" width="30" height="50" rx="13" fill="#0f172a"/><rect x="136" y="106" width="30" height="50" rx="13" fill="#0f172a"/><rect x="58" y="110" width="9" height="42" rx="4" fill="#94a3b8"/><rect x="133" y="110" width="9" height="42" rx="4" fill="#94a3b8"/>'),
+  lamp: svg('<ellipse cx="96" cy="164" rx="36" ry="8" fill="#475569"/><path d="M96 162 72 104l42-42" fill="none" stroke="#64748b" stroke-width="7" stroke-linejoin="round"/><circle cx="72" cy="104" r="7" fill="#334155"/><path d="m100 50 26-14 30 46-46 18z" fill="#b45309"/><path d="m110 100 46-18 4 7-46 18z" fill="#fde68a"/>'),
+  mug: svg('<path d="M134 82h14a22 22 0 0 1 0 44h-14" fill="none" stroke="#0f766e" stroke-width="11"/><path d="M52 62h84v72a22 22 0 0 1-22 22H74a22 22 0 0 1-22-22z" fill="#0d9488"/><ellipse cx="94" cy="62" rx="42" ry="9" fill="#115e59"/>'),
+  pack: svg('<path d="M78 52a22 22 0 0 1 44 0" fill="none" stroke="#334155" stroke-width="7"/><rect x="50" y="48" width="100" height="116" rx="28" fill="#475569"/><rect x="62" y="104" width="76" height="48" rx="10" fill="#64748b"/><path d="M62 120h76M66 84h68" stroke="#1e293b" stroke-width="4"/>'),
+  scale: svg('<rect x="34" y="112" width="132" height="42" rx="10" fill="#cbd5e1"/><rect x="26" y="98" width="148" height="16" rx="8" fill="#64748b"/><rect x="74" y="124" width="52" height="19" rx="4" fill="#0f172a"/><path d="M84 134h32" stroke="#e2e8f0" stroke-width="5" stroke-dasharray="6 4"/>'),
+  bottle: svg('<rect x="82" y="34" width="36" height="22" rx="5" fill="#1e293b"/><path d="M80 58h40c0 14 14 16 14 32v62a14 14 0 0 1-14 14H80a14 14 0 0 1-14-14V90c0-16 14-18 14-32z" fill="#1d4ed8"/><path d="M80 98v50" stroke="#93c5fd" stroke-width="6" stroke-linecap="round"/>')
+};
+const IMAGES = ["mug", "bottle", "lamp"].map(n => ({ id: n, name: n + ".png", url: ART[n] }));
+function App() { return h(M.ImageDropzone, { defaultValue: IMAGES, maxFiles: 8 }); }
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!-- @dsCard height=320 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+body { margin: 0; background: var(--canvas); }
+.cover { position: relative; width: 960px; height: 320px; overflow: hidden; font-family: var(--font-sans); }
+svg { position: absolute; left: 480px; top: 0; }
+rect { rx: var(--radius-card); }
+.primary { fill: var(--primary); } .hover { fill: var(--primary-hover); } .ink { fill: var(--text-primary); } .accent { fill: var(--accent); } .line { fill: var(--border); }
+.text { position: absolute; left: 32px; bottom: 32px; width: 436px; }
+h1 { margin: 0 0 var(--space-3); font-size: 64px; line-height: .98; font-weight: 700; letter-spacing: -.03em; color: var(--text-primary); }
+p { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="cover">
+<!-- Blocks: primary 3x2 and 2x1, text-primary 2x1 and 1x1, accent 1x2 and 1x1, primary-hover 1x1, border 1x1 fills.
+     Arrangement: a flush catalogue grid that bleeds off the right edge, some tiles merged.
+     Pattern: "tiles cut by the radius tokens", because the system is high-density product cards in a grid.
+     Scales: 72px tile, space-2 gap, radius-card corners. -->
+<svg width="480" height="320" viewBox="0 0 480 320" aria-hidden="true">
+<rect class="line" x="8" y="4" width="72" height="72"/><rect class="primary" x="88" y="4" width="232" height="152"/><rect class="ink" x="328" y="4" width="180" height="72"/>
+<rect class="accent" x="8" y="84" width="72" height="152"/><rect class="line" x="328" y="84" width="72" height="72"/><rect class="hover" x="408" y="84" width="100" height="72"/>
+<rect class="line" x="88" y="164" width="72" height="72"/><rect class="ink" x="168" y="164" width="72" height="72"/><rect class="line" x="248" y="164" width="72" height="72"/><rect class="primary" x="328" y="164" width="180" height="72"/>
+<rect class="ink" x="8" y="244" width="152" height="72"/><rect class="line" x="168" y="244" width="72" height="72"/><rect class="accent" x="248" y="244" width="72" height="72"/><rect class="line" x="328" y="244" width="72" height="72"/><rect class="line" x="408" y="244" width="100" height="72"/>
+</svg>
+<div class="text"><h1>Online Marketplace</h1><p>Clean, high-trust, high-density e-commerce.</p></div>
+</div>
+</body>
+</html>

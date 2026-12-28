@@ -1,0 +1,48 @@
+<!-- @dsCard group="Examples" height=812 width=1100 page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body { margin: 0; padding: var(--space-4); background: var(--canvas); font-family: var(--font-sans); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.row + .row { margin-top: var(--space-3); }
+body { padding: var(--space-6); }
+h1 { margin: 0 0 var(--space-4); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.Marketplace;
+const KPIS = [
+  { icon: "dollar-sign", title: "Revenue", value: "$48,210", trend: 12.4, note: "vs last month" },
+  { icon: "package", title: "Orders", value: "1,284", trend: -3.1, note: "vs last month" },
+  { icon: "users", title: "Active sellers", value: "312", trend: 0, note: "vs last month" },
+  { icon: "triangle-alert", title: "Refund rate", value: "1.8%", trend: -0.6, goodWhen: "down", note: "vs last month" }
+];
+const NAMES = ["Harbor Goods", "Pine & Co", "Lumen Supply", "Northside Tools", "Atlas Trading", "Willow Home", "Kite Electronics", "Fern Kitchen", "Quarry Outdoors", "Mosaic Bags", "Delta Parts", "Orchard Living"];
+const ROLES = ["Seller", "Buyer", "Seller", "Admin"], STATES = ["Active", "Pending", "Active", "Suspended", "Active"];
+const ACCOUNTS = Array.from({ length: 24 }, (_, i) => ({ id: i + 1, name: NAMES[i % 12] + (i > 11 ? " EU" : ""), role: ROLES[i % 4], status: STATES[i % 5], orders: (i * 137 + 42) % 900, revenue: ((i * 7919 + 1250) % 48000) + 0.5 }));
+const COLUMNS = [
+  { key: "name", label: "Account" }, { key: "role", label: "Role" },
+  { key: "status", label: "Status", render: r => h(M.Badge, { status: r.status }) },
+  { key: "orders", label: "Orders", numeric: true },
+  { key: "revenue", label: "Revenue", numeric: true, render: r => M.formatMoney(r.revenue) }
+];
+const FILTERS = [{ key: "role", label: "Roles", options: ["Admin", "Buyer", "Seller"] }, { key: "status", label: "Statuses", options: ["Active", "Pending", "Suspended"] }];
+const ACTIONS = [{ id: "edit", label: "Edit" }, { id: "approve", label: "Approve", when: r => r.status === "Pending" }, { id: "delete", label: "Delete", danger: true }];
+function Accounts({ pageSize }) {
+  const [rows, setRows] = React.useState(ACCOUNTS), [target, setTarget] = React.useState(null);
+  const act = (id, row) => { if (id === "delete") setTarget(row); if (id === "approve") setRows(rs => rs.map(r => r.id === row.id ? { ...r, status: "Active" } : r)); };
+  return h(React.Fragment, null,
+    h(M.DataTable, { caption: "Accounts", searchLabel: "Search accounts", columns: COLUMNS, rows, filters: FILTERS, actions: ACTIONS, onAction: act, pageSize, defaultSort: { key: "revenue", dir: "desc" } }),
+    h(M.ConfirmModal, { open: !!target, title: "Delete " + (target ? target.name : "") + "?", confirmLabel: "Delete account", onCancel: () => setTarget(null), onConfirm: () => { setRows(rs => rs.filter(r => r.id !== target.id)); setTarget(null); } }, "Its listings come down and the account can't be restored."));
+}
+function App() { return h("div", null, h("h1", { className: "section-h2" }, "Accounts"), h("div", { className: "kpis" }, KPIS.map(k => h(M.KpiCard, { key: k.title, ...k }))), h(Accounts, { pageSize: 10 })); }
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>

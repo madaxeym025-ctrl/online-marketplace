@@ -1,0 +1,24 @@
+<!-- @dsCard group="Catalog" height=52 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body { margin: 0; padding: var(--space-4); background: var(--canvas); font-family: var(--font-sans); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.row + .row { margin-top: var(--space-3); }
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.Marketplace;
+function App() {
+  return h("div", { className: "row", style: { gap: "var(--space-6)" } }, h(M.StarRating, { value: 4.6, count: 2184 }), h(M.StarRating, { value: 3.2, count: 41 }), h(M.StarRating, { value: 0, count: 0 }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>

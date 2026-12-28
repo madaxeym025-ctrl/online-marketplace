@@ -1,0 +1,23 @@
+<!-- @dsCard group="Forms" height=118 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body { margin: 0; padding: var(--space-4); background: var(--canvas); font-family: var(--font-sans); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.row + .row { margin-top: var(--space-3); }
+#root > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.Marketplace;
+const O = ["Electronics", "Home & Office", "Kitchen", "Bags"].map(x => ({ value: x, label: x }));
+function App() { return h("div", null, h(M.SelectField, { label: "Category", options: O, defaultValue: "Kitchen" }), h(M.SelectField, { label: "Category", options: O, placeholderOption: "Choose a category", error: "Choose a category." })); }
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>

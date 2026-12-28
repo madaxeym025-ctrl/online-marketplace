@@ -1,0 +1,24 @@
+<!-- @dsCard group="Catalog" height=64 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body { margin: 0; padding: var(--space-4); background: var(--canvas); font-family: var(--font-sans); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.row + .row { margin-top: var(--space-3); }
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.Marketplace;
+function App() {
+  return h("div", { className: "row", style: { gap: "var(--space-2)" } }, [["All", 1284], ["Electronics", 412], ["Home & Office", 268], ["Kitchen", 190], ["Bags", 74]].map(([l, n], i) => h(M.FilterPill, { key: l, label: l, count: n, defaultActive: i === 1 })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>

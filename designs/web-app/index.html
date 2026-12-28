@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid marketplace preview</title>
+<meta name="claude:search" content="Interactive preview of a marketplace web app that sells the same products at retail and wholesale prices. Tabs open the home, product, cart, about and contact pages and two admin dashboards, with the catalog and checkout reached inside the store, and a switch shows each at desktop or phone size. Clean white storefront with blue buttons and an amber hero. Also called an ecommerce mockup, B2B and B2C store prototype, or clickable wireframe.">
+<style>
+@font-face { font-family: "Inter Variable"; src: url("fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light dark; --bg: light-dark(#cbd5e1, #0b1120); --bar: light-dark(#fff, #0f172a); --ink: light-dark(#0f172a, #f1f5f9); --soft: light-dark(#475569, #cbd5e1); --line: light-dark(#64748b, #64748b); }
+:root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 500 14px/20px "Inter Variable", Inter, system-ui, sans-serif; overflow: hidden; }
+.bar { flex: none; display: flex; align-items: center; gap: 8px 16px; padding: 8px 16px; background: var(--bar); border-bottom: 1px solid var(--line); }
+nav { flex: 1; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+button { flex: none; height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--soft); font: inherit; white-space: nowrap; cursor: pointer; }
+button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+button[aria-current], button[aria-pressed=true] { background: var(--ink); color: var(--bar); text-decoration: none; }
+button:focus-visible { outline: 2px solid light-dark(#2563eb, #93c5fd); outline-offset: -2px; }
+nav i { flex: none; width: 1px; margin: 10px 8px; background: var(--line); }
+.size { flex: none; display: flex; border: 1px solid var(--line); border-radius: 9px; } .size button { height: 42px; }
+.stage { flex: 1; overflow: hidden; display: flex; justify-content: center; position: relative; }
+.fit { position: relative; flex: none; }
+iframe { display: block; border: 0; background: #f8fafc; transform-origin: 0 0; }
+.phone { padding: 12px; background: #0f172a; border-radius: 44px; box-shadow: 0 0 0 1px #64748b; align-self: center; } .phone iframe { border-radius: 32px; }
+footer { flex: none; padding: 6px 16px; background: var(--bar); border-top: 1px solid var(--line); color: var(--soft); font-size: 12px; line-height: 16px; text-align: center; }
+@media (max-width: 860px) { .bar { flex-wrap: wrap; padding: 6px 8px; } nav { flex: 0 0 100%; order: 2; } .size { margin-right: auto; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <nav aria-label="Pages in the preview" id="tabs">
+    <button data-go="home">Home</button><button data-go="product-headphones">Product</button><button data-go="cart">Cart</button><button data-go="about">About</button><button data-go="contact">Contact</button><i></i><button data-go="super-admin">Super Admin</button><button data-go="sub-admin">Sub-Admin</button>
+  </nav>
+  <div class="size" role="group" aria-label="Preview size"><button id="desktop">Desktop</button><button id="phone">Phone</button></div>
+  <button id="reset">Reset data</button>
+</div>
+<div class="stage" id="stage"><div class="fit" id="fit"><iframe id="app" title="Marketplace web app"></iframe></div></div>
+<footer>Preview with sample data. Nothing is charged, sent or shared.</footer>
+<script>
+{
+  const $ = id => document.getElementById(id), stage = $("stage"), fit = $("fit"), app = $("app"), tabs = [...document.querySelectorAll("[data-go]")];
+  let size = innerWidth < 860 ? "phone" : "desktop";
+  const layout = () => {
+    const w = stage.clientWidth, h = stage.clientHeight, small = w < 480;
+    // Desktop is always laid out at 1280px or wider, then scaled down to fit. Phone is 390 x 844, or this screen itself.
+    let vw, vh, k, frame = false;
+    if (size === "desktop") { vw = Math.max(w, 1280); k = w / vw; vh = h / k; }
+    else if (small) { vw = w; vh = h; k = 1; }
+    else { frame = true; vw = 390; vh = Math.min(844, Math.max(560, h - 48)); k = Math.min(1, (h - 40) / vh); }
+    fit.className = frame ? "fit phone" : "fit";
+    fit.style.width = vw * k + (frame ? 24 : 0) + "px"; fit.style.height = vh * k + (frame ? 24 : 0) + "px";
+    app.style.width = vw + "px"; app.style.height = vh + "px"; app.style.transform = k === 1 ? "none" : "scale(" + k + ")";
+    $("desktop").setAttribute("aria-pressed", size === "desktop"); $("phone").setAttribute("aria-pressed", size === "phone");
+  };
+  // The catalog has no tab but can be linked. Checkout opens only from the cart, so it is never linked.
+  const known = h => h === "products" || tabs.some(t => t.dataset.go === h) || /^product-[a-z0-9]+$/.test(h);
+  const mark = at => tabs.forEach(t => { const on = t.dataset.go.split("-headphones")[0] === at; on ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current"); if (on) t.parentNode.scrollTo({ left: t.offsetLeft - t.parentNode.offsetLeft - 60 }); });
+  const send = m => app.contentWindow.postMessage(m, "*");
+  let shown = "";
+  const start = location.hash.slice(1);
+  app.src = "app.html#" + (known(start) ? start : "home");
+  addEventListener("message", e => {
+    if (e.source !== app.contentWindow || !e.data || !e.data.at) return;
+    const pay = e.data.at === "checkout"; mark(pay ? "cart" : e.data.at); shown = pay ? "cart" : e.data.hash || "home";
+    if (known(shown) && location.hash.slice(1) !== shown) { try { history.replaceState(null, "", "#" + shown); } catch (x) {} }
+  });
+  addEventListener("hashchange", () => { const h = location.hash.slice(1); if (known(h) && h !== shown) send({ go: h }); });
+  tabs.forEach(t => t.addEventListener("click", () => send({ go: t.dataset.go })));
+  ["desktop", "phone"].forEach(s => $(s).addEventListener("click", () => { size = s; layout(); }));
+  $("reset").addEventListener("click", () => send({ reset: true }));
+  const watch = new ResizeObserver(layout); watch.observe(stage); layout();
+}
+</script>
+</body>
+</html>
