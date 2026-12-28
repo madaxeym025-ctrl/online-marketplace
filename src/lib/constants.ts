@@ -19,8 +19,29 @@ export const PRODUCT_BADGES = ["TOP_SELLER", "FLASH_SALE"] as const;
 export const BRANCH_ORDER_STATUSES = ["PENDING", "APPROVED", "FULFILLED"] as const;
 
 export const PAYMENT_METHODS = ["MOBILE_MONEY", "CARD", "BANK_TRANSFER"] as const;
+/** What checkout accepts now. CARD waits for a card processor. */
+export const CHECKOUT_PAYMENT_METHODS = ["MOBILE_MONEY", "BANK_TRANSFER"] as const;
 export const PAYMENT_STATUSES = ["PENDING", "PAID", "FAILED", "REFUNDED"] as const;
 export const FULFILMENT_STATUSES = ["PENDING", "SHIPPED", "DELIVERED", "CANCELLED"] as const;
+
+/** Offered at checkout. The Order model also accepts others, so a new one needs no migration. */
+export const MOBILE_MONEY_PROVIDERS = [
+  { id: "EVCPLUS", label: "EVC Plus" },
+  { id: "ZAAD", label: "Zaad" },
+  { id: "SAHAL", label: "Sahal" },
+  { id: "MPESA", label: "M-Pesa" },
+] as const;
+
+/** "EVC Plus", "evc-plus" and "EVCPLUS" are one provider. Receipts are unique per provider. */
+export const normalizeProvider = (value: string) => value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+/** Shipping, in US cents. Retail items go by parcel, wholesale items by freight. */
+export const SHIPPING = {
+  standardCents: 900,
+  expressCents: 2400,
+  freightCents: 12_000,
+  freeStandardFromCents: 15_000,
+} as const;
 
 export const CONTACT_TOPICS = [
   "A retail order",

@@ -2,6 +2,7 @@ import mongoose, { Schema, type Types } from "mongoose";
 import {
   COMMISSION_BPS,
   FULFILMENT_STATUSES,
+  normalizeProvider,
   PAYMENT_METHODS,
   PAYMENT_STATUSES,
 } from "../lib/constants";
@@ -37,8 +38,8 @@ const branchShareSchema = new Schema(
 
 const mobileMoneySchema = new Schema(
   {
-    /** Such as MPESA. Left open until the providers are chosen. */
-    provider: { type: String, required: true, trim: true, uppercase: true },
+    /** Normally one of MOBILE_MONEY_PROVIDERS, but not limited to them. */
+    provider: { type: String, required: true, maxlength: 40, set: normalizeProvider },
     phone: {
       type: String,
       required: true,
@@ -52,6 +53,8 @@ const mobileMoneySchema = new Schema(
     /** What the phone was charged, when the provider does not charge in USD. */
     chargedCurrency: { type: String, uppercase: true, match: /^[A-Z]{3}$/ },
     chargedAmount: { type: Number, min: 0 },
+    /** Free text on the local currency, such as "Paid 1,300 KES at 130". */
+    currencyNote: { type: String, trim: true, maxlength: 200 },
     requestedAt: { type: Date },
     failureReason: { type: String, trim: true, maxlength: 500 },
   },
@@ -99,34 +102,8 @@ const orderSchema = new Schema(
   },
   {
     timestamps: true,
-    statics: {
-      /**
-       * The only way a branch may read orders. An order can hold items of several branches,
-       * so this removes the other branches' items and shares, and the order-wide totals.
-       */
-      findForBranch(branchId: Types.ObjectId, { limit = 50, skip = 0 } = {}) {
-        const own = (path: string) => ({
-          $filter: { input: `$${path}`, as: "x", cond: { $eq: ["$$x.branchId", branchId] } },
-        });
-        return this.aggregate([
-          { $match: { "branches.branchId": branchId } },
-          { $sort: { createdAt: -1 } },
-          { $skip: skip },
-          { $limit: limit },
-          {
-            $project: {
-              reference: 1,
-              createdAt: 1,
-              contact: 1,
-              shippingAddress: 1,
-              paymentStatus: "$payment.status",
-              items: own("items"),
-              share: { $first: own("branches") },
-            },
-          },
-        ]);
-      },
-    },
+    // Two people changing one order at once: the second save fails instead of overwriting.
+    optimisticConcurrency: true,
   },
 );
 
@@ -192,3 +169,33 @@ for (const field of ["requestId", "transactionId"]) {
 
 const createModel = () => mongoose.model("Order", orderSchema);
 export const Order = (mongoose.models.Order as ReturnType<typeof createModel>) ?? createModel();
+
+/**
+ * The only way a branch may read orders. An order can hold items of several branches, so this
+ * removes the other branches' items and shares, and the order-wide totals.
+ */
+export function findOrdersForBranch(
+  branchId: Types.ObjectId,
+  { limit = 50, skip = 0, orderId }: { limit?: number; skip?: number; orderId?: Types.ObjectId } = {},
+) {
+  const own = (path: string) => ({
+    $filter: { input: `$${path}`, as: "x", cond: { $eq: ["$$x.branchId", branchId] } },
+  });
+  return Order.aggregate([
+    { $match: { "branches.branchId": branchId, ...(orderId && { _id: orderId }) } },
+    { $sort: { createdAt: -1 } },
+    { $skip: skip },
+    { $limit: limit },
+    {
+      $project: {
+        reference: 1,
+        createdAt: 1,
+        contact: 1,
+        shippingAddress: 1,
+        paymentStatus: "$payment.status",
+        items: own("items"),
+        share: { $first: own("branches") },
+      },
+    },
+  ]);
+}

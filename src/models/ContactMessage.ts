@@ -11,7 +11,7 @@ const contactMessageSchema = new Schema(
     message: { type: String, required: true, trim: true, minlength: 10, maxlength: 5000 },
     ...inboxFields,
   },
-  { timestamps: true },
+  { timestamps: true, optimisticConcurrency: true },
 );
 addInboxRules(contactMessageSchema);
 

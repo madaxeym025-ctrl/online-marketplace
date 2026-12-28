@@ -39,7 +39,7 @@ const branchOrderSchema = new Schema(
     approvedAt: { type: Date, default: null },
     fulfilledAt: { type: Date, default: null },
   },
-  { timestamps: true },
+  { timestamps: true, optimisticConcurrency: true },
 );
 
 branchOrderSchema.index({ reference: 1 }, { unique: true });

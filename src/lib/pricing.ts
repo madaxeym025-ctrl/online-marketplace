@@ -1,4 +1,4 @@
-import { COMMISSION_BPS } from "./constants";
+import { COMMISSION_BPS, SHIPPING } from "./constants";
 
 /** All money is integer US cents. Quantity alone decides the price. */
 export interface PriceTier {
@@ -29,6 +29,21 @@ export function tierProblem(retailPriceCents: number, tiers: readonly PriceTier[
     }
   }
   return null;
+}
+
+export function shippingFor(
+  lines: readonly { pricing: "RETAIL" | "WHOLESALE"; totalCents: number }[],
+  speed: "STANDARD" | "EXPRESS",
+) {
+  const sum = (pricing: string) =>
+    lines.filter((l) => l.pricing === pricing).reduce((total, l) => total + l.totalCents, 0);
+  const retail = sum("RETAIL");
+  let parcel = 0;
+  if (retail > 0) {
+    if (speed === "EXPRESS") parcel = SHIPPING.expressCents;
+    else if (retail < SHIPPING.freeStandardFromCents) parcel = SHIPPING.standardCents;
+  }
+  return parcel + (sum("WHOLESALE") > 0 ? SHIPPING.freightCents : 0);
 }
 
 export function commissionFor(subtotalCents: number, bps: number = COMMISSION_BPS) {

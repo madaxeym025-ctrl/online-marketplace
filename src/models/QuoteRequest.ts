@@ -15,7 +15,7 @@ const quoteRequestSchema = new Schema(
     note: { type: String, default: "", trim: true, maxlength: 5000 },
     ...inboxFields,
   },
-  { timestamps: true },
+  { timestamps: true, optimisticConcurrency: true },
 );
 addInboxRules(quoteRequestSchema);
 quoteRequestSchema.index({ productId: 1 });
