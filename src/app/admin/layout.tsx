@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { SignOutButton } from "@/components/account-actions";
 import { AdminNav } from "@/components/admin/nav";
 import { Toaster } from "@/components/controls";
+import { Brand } from "@/components/brand";
 import { Badge, Loading } from "@/components/ui";
 import { branchNames, requireStaff, waitingCounts } from "@/lib/admin";
 
@@ -15,9 +16,10 @@ async function Shell({ children }: { children: React.ReactNode }) {
   const [counts, names] = await Promise.all([waitingCounts(actor), superAdmin ? null : branchNames()]);
   return (
     <div className="min-h-screen min-[900px]:grid min-[900px]:grid-cols-[232px_minmax(0,1fr)]">
-      <aside className="top-0 z-20 flex min-[900px]:sticky flex-col gap-2 border-border bg-surface px-4 py-3 max-[899px]:border-b min-[900px]:h-screen min-[900px]:gap-6 min-[900px]:overflow-y-auto min-[900px]:border-r min-[900px]:px-3 min-[900px]:py-6">
+      {/* The space at the bottom keeps Sign out clear of the Next.js badge, which widens when it has something to report. */}
+      <aside className="top-0 z-20 flex min-[900px]:sticky flex-col gap-2 border-border bg-surface px-4 py-3 max-[899px]:border-b min-[900px]:h-screen min-[900px]:gap-6 min-[900px]:overflow-y-auto min-[900px]:border-r min-[900px]:px-3 min-[900px]:pt-6 min-[900px]:pb-16">
         <div className="flex items-center gap-3 min-[900px]:flex-col min-[900px]:items-start min-[900px]:gap-2 min-[900px]:px-3">
-          <Link href="/admin" className="text-section-h2 font-bold tracking-tight">Marketplace</Link>
+          <Link href="/admin" className="flex items-center gap-2 text-[18px] font-bold tracking-tight whitespace-nowrap"><Brand /></Link>
           <Badge>{superAdmin ? "Super Admin" : "Sub-Admin"}</Badge>
         </div>
         <AdminNav superAdmin={superAdmin} counts={counts} />

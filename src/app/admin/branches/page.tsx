@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { Types } from "mongoose";
+import { Suspense } from "react";
 import { FormDialog, type FieldSpec } from "@/components/admin/form-dialog";
 import { PageTitle, Pager, Table } from "@/components/admin/list";
 import { StatusBadge } from "@/components/admin/status";
+import { Loading } from "@/components/ui";
 import { PAGE_SIZE, readParams, requireSuperAdmin, type SearchParams } from "@/lib/admin";
 import { formatDate, num } from "@/lib/format";
 import { Branch, Product, User } from "@/models";
@@ -19,8 +21,20 @@ const branchFields = (b?: { name: string; email: string; phone?: string | null; 
 ];
 const count = (n: number, one: string, many: string) => `${num(n)} ${n === 1 ? one : many}`;
 
-export default async function BranchesPage({ searchParams }: { searchParams: SearchParams }) {
-  await requireSuperAdmin();
+/**
+ * The title shows at once and the rest streams in. Do not cache any of it: who may sign in, and
+ * what is suspended, must be read from the database on every request.
+ */
+export default function BranchesPage({ searchParams }: { searchParams: SearchParams }) {
+  return (
+    <Suspense fallback={<><PageTitle title="Branches" /><Loading /></>}>
+      <BranchesAndStaff searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function BranchesAndStaff({ searchParams }: { searchParams: SearchParams }) {
+  await requireSuperAdmin(); // Before any other read.
   const { page, skip } = await readParams(searchParams);
   const perBranch = (rows: { _id: Types.ObjectId; n: number }[]) => new Map(rows.map((r) => [String(r._id), r.n]));
   const [branches, staff, staffTotal, productRows, staffRows] = await Promise.all([

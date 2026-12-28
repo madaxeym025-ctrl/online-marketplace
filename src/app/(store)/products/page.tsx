@@ -1,14 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ActiveFilters, FilterDrawer, Filters, SortSelect } from "@/components/catalog-filters";
+import { ActiveFilters, CategoryBar, FilterDrawer, Filters, SortSelect } from "@/components/catalog-filters";
 import { ViewSwitch } from "@/components/controls";
 import { ProductGrid } from "@/components/product-card";
 import { ButtonLink, cx, Empty, Loading, wrap } from "@/components/ui";
 import { searchCatalog } from "@/lib/catalog";
-import { parseCatalog } from "@/lib/catalog-params";
+import { parseCatalog, type CatalogQuery } from "@/lib/catalog-params";
 
 export const metadata: Metadata = { title: "Products" };
+
+/** Says why nothing is shown, and offers the smallest step that helps. */
+function NothingFound({ query }: { query: CatalogQuery }) {
+  const { q, category } = query;
+  const narrowed = query.moq.length + query.stock.length > 0 || query.deals || query.min !== null || query.max !== null;
+  if (category.length && !narrowed) {
+    const names = category.join(" or ");
+    return q
+      ? <Empty title={`No results for “${q}” in ${names}`} action={<ButtonLink href={`/products?q=${encodeURIComponent(q)}`} variant="secondary">Search all categories</ButtonLink>}>It may be in another category.</Empty>
+      : <Empty title={`Nothing in ${names} yet`} action={<ButtonLink href="/products" variant="secondary">See all products</ButtonLink>}>Choose another category, or come back later.</Empty>;
+  }
+  return <Empty title="No products match" action={<ButtonLink href="/products" variant="secondary">Clear all</ButtonLink>}>Clear a filter or search for something else.</Empty>;
+}
 
 async function Catalog({ searchParams }: { searchParams: PageProps<"/products">["searchParams"] }) {
   const params = new URLSearchParams();
@@ -30,6 +43,7 @@ async function Catalog({ searchParams }: { searchParams: PageProps<"/products">[
         <h1 className="text-section-h2">{title}</h1>
         <span role="status" className="text-text-secondary tabular-nums">{total} {total === 1 ? "product" : "products"}</span>
       </div>
+      <CategoryBar facets={facets} />
       <div className="grid items-start gap-6 min-[900px]:grid-cols-[264px_minmax(0,1fr)]">
         <aside className="max-[899px]:hidden"><Filters facets={facets} query={query} /></aside>
         <div className="flex min-w-0 flex-col gap-4">
@@ -39,7 +53,7 @@ async function Catalog({ searchParams }: { searchParams: PageProps<"/products">[
             <div className="ml-auto max-[639px]:flex-1"><SortSelect query={query} /></div>
           </div>
           <ActiveFilters query={query} />
-          {items.length ? <ProductGrid products={items} /> : <Empty title="No products match" action={<ButtonLink href="/products" variant="secondary">Clear all</ButtonLink>}>Clear a filter or search for something else.</Empty>}
+          {items.length ? <ProductGrid products={items} /> : <NothingFound query={query} />}
           {pages > 1 && (
             <nav aria-label="Pages" className="flex flex-wrap items-center justify-center gap-1 pt-2 tabular-nums">
               {page > 1 && <ButtonLink href={pageHref(page - 1)} size="sm" variant="secondary">Previous</ButtonLink>}

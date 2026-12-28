@@ -9,6 +9,7 @@ import { Gallery } from "@/components/gallery";
 import { ProductGrid } from "@/components/product-card";
 import { Badge, cx, Loading, panel, StarRating, StockBadge, wrap } from "@/components/ui";
 import { getProduct, relatedProducts } from "@/lib/catalog";
+import { SITE_NAME } from "@/lib/constants";
 import { money, num, units } from "@/lib/format";
 import { stockStatus } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: `/products/${product.id}` },
     // What WhatsApp and Facebook show when someone shares the link.
-    openGraph: { title: product.title, description, ...(photo && { images: [photo] }) },
+    openGraph: { siteName: SITE_NAME, title: product.title, description, ...(photo && { images: [photo] }) },
   };
 }
 

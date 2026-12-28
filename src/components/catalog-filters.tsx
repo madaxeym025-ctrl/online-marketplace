@@ -2,7 +2,7 @@
 
 import { Check, SlidersHorizontal } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useOptimistic, useState, useTransition } from "react";
+import { useEffect, useOptimistic, useRef, useState, useTransition } from "react";
 import type { Facets } from "@/lib/catalog";
 import { MOQ_BANDS, SORTS, type CatalogQuery } from "@/lib/catalog-params";
 import { Dialog } from "./controls";
@@ -133,6 +133,35 @@ export function Filters({ facets, query, bare }: { facets: Facets; query: Catalo
   );
 }
 
+/** One category at a time. The checkboxes in Filters can combine several. */
+export function CategoryBar({ facets }: { facets: Facets }) {
+  const { update, isOn, pending } = useFilters();
+  const chosen = facets.category.find((c) => isOn("category", c.value))?.value;
+  const bar = useRef<HTMLDivElement>(null);
+  // On a phone the row scrolls sideways: keep the chosen category in view.
+  useEffect(() => {
+    const row = bar.current;
+    const button = row?.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (row && button) row.scrollLeft += button.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - button.offsetWidth) / 2;
+  }, [chosen]);
+  const all = { value: "", label: "All", count: facets.category.reduce((sum, c) => sum + c.count, 0) };
+  return (
+    <div ref={bar} role="group" aria-label="Category" aria-busy={pending} className="-m-1 flex gap-2 p-1 [scrollbar-width:none] max-[639px]:overflow-x-auto min-[640px]:flex-wrap">
+      {[all, ...facets.category].map((c) => (
+        <button
+          key={c.value}
+          type="button"
+          aria-pressed={c.value ? isOn("category", c.value) : !chosen}
+          onClick={() => update((n) => (c.value ? n.set("category", c.value) : n.delete("category")))}
+          className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-pill border border-border-strong bg-surface px-4 font-semibold whitespace-nowrap hover:border-text-primary aria-pressed:border-text-primary aria-pressed:bg-text-primary aria-pressed:text-surface pointer-coarse:h-11"
+        >
+          {c.label}<small className="text-small tabular-nums">{c.count}</small>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function FilterDrawer({ facets, query, total }: { facets: Facets; query: CatalogQuery; total: number }) {
   const [open, setOpen] = useState(false);
   return (
@@ -153,11 +182,11 @@ export function SortSelect({ query }: { query: CatalogQuery }) {
   return <SelectField id="sort" label="Sort" value={query.sort} onChange={(e) => update((n) => n.set("sort", e.target.value))}>{SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</SelectField>;
 }
 
+/** Categories are left out: CategoryBar already shows them. */
 export function ActiveFilters({ query }: { query: CatalogQuery }) {
   const { toggle, update } = useFilters();
   const pills = [
     ...(query.q ? [{ id: "q", label: `Search: ${query.q}`, off: () => update((n) => n.delete("q")) }] : []),
-    ...query.category.map((v) => ({ id: v, label: v, off: () => toggle("category", v) })),
     ...query.moq.map((v) => ({ id: v, label: MOQ_BANDS.find((b) => b.value === v)!.label as string, off: () => toggle("moq", v) })),
     ...query.stock.map((v) => ({ id: v, label: v, off: () => toggle("stock", v) })),
     ...(query.deals ? [{ id: "deals", label: "Flash Deals", off: () => toggle("deals", "1") }] : []),

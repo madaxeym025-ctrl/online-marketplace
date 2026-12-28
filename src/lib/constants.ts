@@ -1,5 +1,8 @@
 /** Shared enums and business rules. Safe to import from client components. */
 
+/** The brand, as customers and staff see it. Database, package and photo folder names do not follow it. */
+export const SITE_NAME = "Online Business";
+
 export const ROLES = ["SUPER_ADMIN", "SUB_ADMIN", "CUSTOMER"] as const;
 export type Role = (typeof ROLES)[number];
 

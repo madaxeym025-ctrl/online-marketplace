@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type SubmitEvent } from "react";
 import { toast } from "@/lib/browser-store";
+import { SITE_NAME } from "@/lib/constants";
 import { send } from "@/lib/request";
 import { Button, SelectField, TextArea } from "../ui";
 
@@ -48,7 +49,7 @@ export function ReplyForm({ url, email, subject }: { url: string; email: string;
     toast("Reply saved.");
     router.refresh();
   }
-  const mail = `mailto:${encodeURIComponent(email).replace("%40", "@")}?subject=${encodeURIComponent(`Re: ${subject}`)}&body=${encodeURIComponent(text)}`;
+  const mail = `mailto:${encodeURIComponent(email).replace("%40", "@")}?subject=${encodeURIComponent(`Re: ${subject} | ${SITE_NAME}`)}&body=${encodeURIComponent(text)}`;
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-3 border-t border-border pt-4">
       <TextArea id="inbox-reply" label="Reply" maxLength={5000} value={text} onChange={(e) => setText(e.target.value)} error={error} hint="Saving does not send an email yet. Open it in your email first, then save it here as a record." />
