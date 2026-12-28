@@ -59,7 +59,7 @@ async function Account() {
       </div>
       <div className="grid items-start gap-6 min-[900px]:grid-cols-[minmax(0,1fr)_360px]">
         <section className="flex min-w-0 flex-col gap-4">
-          {actor.role === "CUSTOMER" ? <><h2 className="text-card-title-h3">Orders</h2><Orders customerId={actor.id} /></> : <p className={cx(panel, "p-6")}>You are signed in as {actor.role === "SUPER_ADMIN" ? "Super Admin" : "Sub-Admin"}. The dashboard is not built yet.</p>}
+          {actor.role === "CUSTOMER" ? <><h2 className="text-card-title-h3">Orders</h2><Orders customerId={actor.id} /></> : <div className={cx(panel, "flex flex-col items-start gap-3 p-6")}><p>You are signed in as {actor.role === "SUPER_ADMIN" ? "Super Admin" : "Sub-Admin"}.</p><ButtonLink href="/admin">Open dashboard</ButtonLink></div>}
         </section>
         <PasswordForm />
       </div>

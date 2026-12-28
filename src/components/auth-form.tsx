@@ -16,9 +16,10 @@ export function AuthForm({ register }: { register?: boolean }) {
     e.preventDefault();
     if (busy) return;
     setBusy(true);
-    const result = await send("POST", register ? "/api/auth/register" : "/api/auth/login", Object.fromEntries(new FormData(e.currentTarget)));
+    const result = await send<{ role?: string }>("POST", register ? "/api/auth/register" : "/api/auth/login", Object.fromEntries(new FormData(e.currentTarget)));
     if (result.ok) {
-      router.replace("/account");
+      const staff = result.data.role === "SUPER_ADMIN" || result.data.role === "SUB_ADMIN";
+      router.replace(staff ? "/admin" : "/account");
       router.refresh();
       return;
     }

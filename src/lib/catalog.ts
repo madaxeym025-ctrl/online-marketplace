@@ -50,7 +50,7 @@ async function run(match: Match, stages: PipelineStage[]) {
 
 const DEAL: Match = { compareAtCents: { $gt: 0 } }; // The model keeps it above the retail price.
 const enough = { $ifNull: ["$moq", LOW_STOCK_WITHOUT_MOQ] };
-const STOCK_MATCH: Record<string, Match> = {
+export const STOCK_MATCH: Record<string, Match> = {
   "In Stock": { stock: { $gt: 0 }, $expr: { $gte: ["$stock", enough] } },
   "Low Stock": { stock: { $gt: 0 }, $expr: { $lt: ["$stock", enough] } },
   "Out of Stock": { stock: { $lte: 0 } },

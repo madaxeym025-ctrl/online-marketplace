@@ -3,7 +3,7 @@ export { Branch } from "./Branch";
 export { User } from "./User";
 export { Product } from "./Product";
 export { BranchOrder } from "./BranchOrder";
-export { findOrdersForBranch, Order } from "./Order";
+export { branchOrderMatch, findOrdersForBranch, Order } from "./Order";
 export { ContactMessage } from "./ContactMessage";
 export { QuoteRequest } from "./QuoteRequest";
 export { RateLimit } from "./RateLimit";

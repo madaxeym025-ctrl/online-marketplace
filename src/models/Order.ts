@@ -158,6 +158,8 @@ orderSchema.index({ "branches.branchId": 1, "branches.fulfilmentStatus": 1, crea
 orderSchema.index({ customerId: 1, createdAt: -1 });
 orderSchema.index({ "payment.status": 1, createdAt: -1 });
 orderSchema.index({ createdAt: -1 });
+// Sales figures count an order in the month it was paid.
+orderSchema.index({ "payment.status": 1, "payment.paidAt": 1 });
 // A repeated provider callback can never pay for two orders.
 for (const field of ["requestId", "transactionId"]) {
   const path = `payment.mobileMoney.${field}`;
@@ -170,19 +172,24 @@ for (const field of ["requestId", "transactionId"]) {
 const createModel = () => mongoose.model("Order", orderSchema);
 export const Order = (mongoose.models.Order as ReturnType<typeof createModel>) ?? createModel();
 
+/** Selects orders that hold something of this branch. `where` can only narrow that down. */
+export const branchOrderMatch = (branchId: Types.ObjectId, where: Record<string, unknown> = {}) => ({
+  $and: [{ "branches.branchId": branchId }, where],
+});
+
 /**
  * The only way a branch may read orders. An order can hold items of several branches, so this
  * removes the other branches' items and shares, and the order-wide totals.
  */
 export function findOrdersForBranch(
   branchId: Types.ObjectId,
-  { limit = 50, skip = 0, orderId }: { limit?: number; skip?: number; orderId?: Types.ObjectId } = {},
+  { limit = 50, skip = 0, orderId, where }: { limit?: number; skip?: number; orderId?: Types.ObjectId; where?: Record<string, unknown> } = {},
 ) {
   const own = (path: string) => ({
     $filter: { input: `$${path}`, as: "x", cond: { $eq: ["$$x.branchId", branchId] } },
   });
   return Order.aggregate([
-    { $match: { "branches.branchId": branchId, ...(orderId && { _id: orderId }) } },
+    { $match: branchOrderMatch(branchId, { ...where, ...(orderId && { _id: orderId }) }) },
     { $sort: { createdAt: -1 } },
     { $skip: skip },
     { $limit: limit },
