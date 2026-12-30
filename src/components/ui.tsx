@@ -2,6 +2,7 @@ import { ChevronDown, Info, LoaderCircle, Star, TriangleAlert } from "lucide-rea
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import type { StockStatus } from "@/lib/pricing";
+import { PasswordInput } from "./password-input";
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 
@@ -133,7 +134,7 @@ export function Photo({ src, alt = "", width = 640, className }: { src?: string;
 
 /* ---------- Form fields ---------- */
 const control =
-  "w-full rounded-control border border-border-strong bg-surface px-3 text-text-primary placeholder:text-text-secondary hover:border-text-primary focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary aria-invalid:border-danger pointer-coarse:text-[16px]";
+  "w-full rounded-control border border-border-strong bg-surface text-text-primary placeholder:text-text-secondary hover:border-text-primary focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary aria-invalid:border-danger pointer-coarse:text-[16px]";
 interface FieldProps {
   id: string;
   label: string;
@@ -159,18 +160,24 @@ const aria = ({ id, error, hint }: FieldProps) => ({
 });
 export function TextField({ label, error, hint, optional, ...rest }: ComponentProps<"input"> & FieldProps) {
   const field = { id: rest.id, label, error, hint, optional };
-  return <Field {...field}><input {...rest} {...aria(field)} className={cx(control, "h-10 pointer-coarse:h-11")} /></Field>;
+  const input = { ...rest, ...aria(field) };
+  const size = "h-10 pointer-coarse:h-11 [&::-ms-reveal]:hidden"; // Edge draws its own eye otherwise.
+  return (
+    <Field {...field}>
+      {rest.type === "password" ? <PasswordInput {...input} className={cx(control, size, "pl-3 pr-11")} /> : <input {...input} className={cx(control, size, "px-3")} />}
+    </Field>
+  );
 }
 export function TextArea({ label, error, hint, optional, ...rest }: ComponentProps<"textarea"> & FieldProps) {
   const field = { id: rest.id, label, error, hint, optional };
-  return <Field {...field}><textarea rows={4} {...rest} {...aria(field)} className={cx(control, "min-h-20 py-2")} /></Field>;
+  return <Field {...field}><textarea rows={4} {...rest} {...aria(field)} className={cx(control, "min-h-20 px-3 py-2")} /></Field>;
 }
 export function SelectField({ label, error, hint, optional, children, ...rest }: ComponentProps<"select"> & FieldProps) {
   const field = { id: rest.id, label, error, hint, optional };
   return (
     <Field {...field}>
       <div className="relative">
-        <select {...rest} {...aria(field)} className={cx(control, "h-10 cursor-pointer appearance-none pr-8 pointer-coarse:h-11")}>{children}</select>
+        <select {...rest} {...aria(field)} className={cx(control, "h-10 cursor-pointer appearance-none pl-3 pr-8 pointer-coarse:h-11")}>{children}</select>
         <ChevronDown size={16} className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2" aria-hidden />
       </div>
     </Field>
