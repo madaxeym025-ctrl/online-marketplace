@@ -2,9 +2,9 @@ import Image from "next/image";
 import { SITE_NAME } from "@/lib/constants";
 
 export const LOGOS = [
-  { src: "/logos/logo-light.jpg", label: "Stacked, on white", width: 1479, height: 1064 },
-  { src: "/logos/logo-dark.jpg", label: "Stacked, on black", width: 1536, height: 1024 },
-  { src: "/logos/logo-wide-dark.jpg", label: "Wide, on black", width: 1536, height: 1024 },
+  { src: "/logos/haano-light.jpg", label: "Stacked, on white", width: 1479, height: 1064 },
+  { src: "/logos/haano-dark.jpg", label: "Stacked, on black", width: 1536, height: 1024 },
+  { src: "/logos/haano-wide-dark.jpg", label: "Wide, on black", width: 1536, height: 1024 },
 ];
 
 /** The bag symbol and the name. The symbol is decoration: the name beside it is what gets read out. */
