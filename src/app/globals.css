@@ -108,3 +108,41 @@
     cursor: grab;
   }
 }
+
+/*
+ * The sign-in card: frosted glass on a dark backdrop. The shared fields and button read these
+ * variables, so they follow without changes of their own.
+ */
+.glass-backdrop {
+  background: radial-gradient(60% 50% at 20% 15%, rgba(37, 99, 235, 0.35), transparent),
+    radial-gradient(50% 45% at 85% 90%, rgba(124, 58, 237, 0.25), transparent), #0f172a;
+}
+.glass {
+  --color-surface: rgba(255, 255, 255, 0.08);
+  --color-canvas: rgba(255, 255, 255, 0.14);
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-border: rgba(255, 255, 255, 0.2);
+  --color-border-strong: rgba(255, 255, 255, 0.4);
+  --color-primary: #ffffff;
+  --color-primary-hover: #e2e8f0;
+  --color-on-primary: #0f172a;
+  --color-focus-ring: #ffffff;
+  --color-danger: #fca5a5;
+  --color-danger-text: #fecaca;
+  --color-danger-soft: rgba(220, 38, 38, 0.3);
+  --radius-control: 9999px;
+  color: var(--color-text-primary);
+  color-scheme: dark;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 28px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(24px);
+
+  /* Left side only: a password field keeps its room for the eye button on the right. */
+  & input {
+    padding-left: 20px;
+  }
+}
