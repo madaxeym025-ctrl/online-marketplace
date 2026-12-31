@@ -11,7 +11,7 @@ type Message = { role: "user" | "assistant"; content: string };
 const bubble = "max-w-[85%] rounded-card px-3 py-2 break-words whitespace-pre-wrap";
 
 /** A floating button that opens a chat. The conversation lasts until the page is reloaded. */
-export function AskWidget() {
+export function AskWidget({ placeholder = "Your question" }: { placeholder?: string }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
@@ -72,7 +72,7 @@ export function AskWidget() {
                   rows={2}
                   maxLength={1000}
                   aria-label="Your question"
-                  placeholder="Your question"
+                  placeholder={placeholder}
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   onKeyDown={(e) => {

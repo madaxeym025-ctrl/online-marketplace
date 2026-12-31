@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { SignOutButton } from "@/components/account-actions";
 import { AdminNav } from "@/components/admin/nav";
+import { AskWidget } from "@/components/ask-widget";
 import { Toaster } from "@/components/controls";
 import { Brand } from "@/components/brand";
 import { Badge, Loading } from "@/components/ui";
@@ -31,6 +32,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
       <main className="flex w-full max-w-[1280px] min-w-0 flex-col gap-6 px-4 py-6 pb-12 min-[900px]:px-8">{children}</main>
+      <AskWidget placeholder="How can I help you?" />
       <Toaster />
     </div>
   );

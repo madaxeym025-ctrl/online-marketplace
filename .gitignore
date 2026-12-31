@@ -10,6 +10,10 @@ node_modules/
 !.yarn/releases
 !.yarn/versions
 
+.env.local
+.env*.local
+.deploy.env
+
 # testing
 /coverage
 
