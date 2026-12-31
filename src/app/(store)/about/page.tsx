@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
 import { LOGOS } from "@/components/brand";
+import { SectionBoundary } from "@/components/section-boundary";
 import { TierTable } from "@/components/tier-table";
 import { ButtonLink, cx, panel, Photo, wrap } from "@/components/ui";
 import { homeCatalog } from "@/lib/catalog";
@@ -53,7 +54,7 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-      <Suspense fallback={null}><Example /></Suspense>
+      <SectionBoundary fallback={null}><Suspense fallback={null}><Example /></Suspense></SectionBoundary>
     </div>
   );
 }

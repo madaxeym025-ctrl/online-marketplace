@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { categoryHref } from "@/components/footer";
 import { AddButton, ProductGrid } from "@/components/product-card";
+import { SectionBoundary } from "@/components/section-boundary";
 import { ShopButtons } from "@/components/shop-buttons";
 import { Badge, ButtonLink, cx, Empty, Loading, panel, Photo, wrap } from "@/components/ui";
 import { homeCatalog } from "@/lib/catalog";
@@ -25,7 +26,7 @@ async function FreeDelivery() {
   return from && standardCents ? `Free parcel delivery from ${money(from)}` : "Free parcel delivery";
 }
 const TRUST = [
-  [Truck, <Suspense key="free" fallback="Free parcel delivery on larger orders"><FreeDelivery /></Suspense>, "On retail items. Wholesale ships by freight."],
+  [Truck, <SectionBoundary key="free" fallback="Free parcel delivery on larger orders"><Suspense fallback="Free parcel delivery on larger orders"><FreeDelivery /></Suspense></SectionBoundary>, "On retail items. Wholesale ships by freight."],
   [Layers, "Prices drop by quantity", "The cart applies the best tier by itself."],
   [Banknote, "Pay by Mobile Money or bank", "EVC Plus, Zaad, Sahal and M-Pesa."],
   [FileText, "Quotes for large orders", "Ask about volume, print and delivery dates."],
@@ -128,11 +129,11 @@ export default function HomePage() {
             <p className="max-w-[46ch] text-[16px]/[26px] text-text-secondary">Every product has a retail price for a single unit, and most have lower prices by quantity. One cart handles both.</p>
             <ShopButtons />
           </div>
-          <Suspense fallback={<Loading className="min-h-[280px]" />}><HeroPrices /></Suspense>
+          <SectionBoundary fallback={null}><Suspense fallback={<Loading className="min-h-[280px]" />}><HeroPrices /></Suspense></SectionBoundary>
         </div>
       </section>
       <div className={cx(wrap, "flex flex-col gap-12 py-8 min-[640px]:gap-16 min-[640px]:py-12")}>
-        <Suspense fallback={<Loading />}><HomeSections /></Suspense>
+        <SectionBoundary><Suspense fallback={<Loading />}><HomeSections /></Suspense></SectionBoundary>
       </div>
       <section aria-label="Why buy here" className="border-t border-border bg-surface">
         <div className={cx(wrap, "grid gap-6 py-8 min-[640px]:grid-cols-2 min-[1160px]:grid-cols-4")}>

@@ -43,13 +43,14 @@ function toHttpError(error: unknown): HttpError {
 export function route<P = unknown>(
   handler: (request: NextRequest, params: P) => Promise<unknown>,
   status = 200,
+  { connect = true } = {}, // Only the health check connects by itself, to say why it could not.
 ) {
   return async (request: NextRequest, context: { params: Promise<P> }) => {
     await connection(); // Never prerender. Must stay outside the try block.
     const headers = { "Cache-Control": "no-store" };
     try {
       checkOrigin(request);
-      await connectToDatabase();
+      if (connect) await connectToDatabase();
       return Response.json(await handler(request, await context.params), { status, headers });
     } catch (error) {
       const { status, message, fields } = toHttpError(error);
